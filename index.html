@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Med school library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0a0a;--panel:#181111;--line:#2c2121;--text:#f1faee;--mute:#a7b0a2;--green:#556f44;--red:#92140c;--gold:#b8b42d}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+header{padding:28px 24px 18px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+h1{font:700 30px/1.1 Literata,Georgia,serif;margin:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:8px;font:inherit;min-width:240px}
+input[type=search]:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chip{background:none;border:1px solid var(--line);color:var(--mute);padding:7px 14px;border-radius:99px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--text)}
+.wrap{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 100px)}
+nav{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;justify-content:space-between;gap:8px;background:none;border:0;color:var(--mute);text-align:left;font:inherit;padding:9px 12px;border-radius:8px;cursor:pointer}
+nav button:hover{background:var(--panel)}
+nav button[aria-current=true]{background:var(--panel);color:var(--text);box-shadow:inset 3px 0 0 var(--gold)}
+nav .n{color:var(--mute);font-size:14px}
+main{padding:24px;max-width:860px}
+section{margin-bottom:34px}
+h2{font:700 24px/1.2 Literata,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+h3{font:500 17px/1.3 Literata,Georgia,serif;color:var(--gold);margin:18px 0 6px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+li a,li .off{flex:1;color:var(--text);text-decoration:none}
+li a:hover{text-decoration:underline}
+li .off{color:var(--mute)}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--green);color:var(--text)}
+.tag.notes{border-color:var(--red)}
+.soon{font-size:13px;color:var(--mute)}
+.done{background:none;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.done[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--text)}
+.empty{color:var(--mute);padding:20px 0}
+@media(max-width:720px){
+ .wrap{grid-template-columns:1fr}
+ nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+ nav button{white-space:nowrap}
+ input[type=search]{min-width:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Med school library</h1>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search topics" aria-label="Search topics">
+    <button class="chip" data-type="all" aria-pressed="true">All</button>
+    <button class="chip" data-type="quiz" aria-pressed="false">Quizzes</button>
+    <button class="chip" data-type="notes" aria-pressed="false">Notes</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="nav" aria-label="Subjects"></nav>
+  <main id="main"></main>
+</div>
+<script src="library.js"></script>
+<script>
+const LIB = window.LIBRARY || [];
+let subject = "all", type = "all", query = "";
+let done = {};
+try { done = JSON.parse(localStorage.getItem("lib-done") || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem("lib-done", JSON.stringify(done)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key = (s, t) => s + "|" + t;
+const allItems = s => s.chapters ? s.chapters.flatMap(c => c.items) : (s.items || []);
+const match = it => (type === "all" || it.type === type) && it.title.toLowerCase().includes(query);
+
+function renderNav() {
+  const total = LIB.reduce((n, s) => n + allItems(s).length, 0);
+  const btn = (id, name, n) => `<button data-s="${esc(id)}" ${subject === id ? 'aria-current="true"' : ""}><span>${esc(name)}</span><span class="n">${n}</span></button>`;
+  document.getElementById("nav").innerHTML = btn("all", "All subjects", total) + LIB.map(s => btn(s.name, s.name, allItems(s).length)).join("");
+}
+
+function row(s, it) {
+  const k = key(s.name, it.title), d = !!done[k];
+  const label = it.file ? `<a href="${esc(it.file)}">${esc(it.title)}</a>` : `<span class="off">${esc(it.title)}</span>`;
+  return `<li>${label}<span class="tag ${it.type}">${it.type === "quiz" ? "Quiz" : "Notes"}</span>` +
+    (it.file ? `<button class="done" data-k="${esc(k)}" aria-pressed="${d}">${d ? "Done" : "Mark done"}</button>` : `<span class="soon">Not added yet</span>`) + `</li>`;
+}
+
+function renderMain() {
+  let html = "";
+  LIB.filter(s => subject === "all" || s.name === subject).forEach(s => {
+    let body = "", count = 0;
+    if (s.chapters) {
+      s.chapters.forEach(c => {
+        const its = c.items.filter(match);
+        if (its.length) { count += its.length; body += `<h3>${esc(c.name)}</h3><ul>${its.map(i => row(s, i)).join("")}</ul>`; }
+      });
+    } else {
+      const its = (s.items || []).filter(match);
+      count = its.length;
+      if (count) body = `<ul>${its.map(i => row(s, i)).join("")}</ul>`;
+    }
+    if (count) html += `<section><h2>${esc(s.name)}</h2><p class="sub">${count} item${count === 1 ? "" : "s"}</p>${body}</section>`;
+    else if (!allItems(s).length && !query && type === "all") html += `<section><h2>${esc(s.name)}</h2><p class="sub">Nothing added yet.</p></section>`;
+  });
+  document.getElementById("main").innerHTML = html || `<p class="empty">Nothing matches. Clear the search or switch the filter.</p>`;
+}
+
+const render = () => { renderNav(); renderMain(); };
+document.getElementById("nav").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  subject = b.dataset.s; render();
+});
+document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderMain(); });
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  type = c.dataset.type;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+  renderMain();
+}));
+document.getElementById("main").addEventListener("click", e => {
+  const b = e.target.closest(".done"); if (!b) return;
+  const k = b.dataset.k;
+  if (done[k]) delete done[k]; else done[k] = 1;
+  save(); renderMain();
+});
+render();
+</script>
+</body>
+</html>
