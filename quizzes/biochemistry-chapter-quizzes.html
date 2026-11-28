@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biochemistry Chapter Quizzes</title>
+<style>
+:root{--bg:#f1faee;--fg:#0f0a0a;--card:#fff;--ac:#556f44;--h:#92140c;--y:#b8b42d;--ok:#dfead7;--bad:#f6dcd9;--line:#b9c9ae;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0a0a;--fg:#f1faee;--card:#1b1514;--h:#b8b42d;--ok:#26361f;--bad:#3a110e;--line:#3b4a31}}
+:root[data-theme="dark"]{--bg:#0f0a0a;--fg:#f1faee;--card:#1b1514;--h:#b8b42d;--ok:#26361f;--bad:#3a110e;--line:#3b4a31}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ac);z-index:10}
+header{max-width:860px;margin:auto;padding:24px 16px 8px}
+h1{margin:0;font-size:1.7rem;color:var(--h)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--ac);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;font-family:system-ui,Arial,sans-serif}
+nav button{border:0;background:transparent;color:#f1faee;padding:6px 12px;border-radius:14px;font-size:.9rem;white-space:nowrap;cursor:pointer}
+nav button.on{background:#0f0a0a;color:#b8b42d}
+main{max-width:860px;margin:auto;padding:0 16px 60px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:14px 0;font-family:system-ui,Arial,sans-serif;gap:8px;flex-wrap:wrap}
+.bar b{color:var(--h)}
+.bar button{background:var(--h);color:#f1faee;border:0;border-radius:6px;padding:7px 14px;cursor:pointer}
+.q{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--y);border-radius:6px;padding:12px 14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:bold}
+.o{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:8px 10px;margin:5px 0;font:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}
+.o.ok{background:var(--ok);border-color:var(--ac)}
+.o.bad{background:var(--bad);border-color:var(--h)}
+.e{display:none;margin-top:8px;padding:8px 10px;background:var(--ok);border-left:4px solid var(--ac);border-radius:4px;font-size:.93rem}
+.fin{display:none;text-align:center;font-size:1.2rem;padding:16px;border:2px dashed var(--y);border-radius:8px;color:var(--h)}
+</style><script type='text/javascript' nonce='kW2m2mSL1zbOUDHUH1YTaA==' src='https://dacf131e-367e-41a2-b926-267a9aac2647.frame.claudeusercontent.com/-jeM1XdzJ0S_aC4rq6lhYCetzN6DrOHgOZ0Qw2i8VRYQSoVDFw7E9mnwr2smcrH2NmHe1CYG05j8VXf8m6iBZyhogr_lnpRUaW4kMzZLq_J0ahwRC_FzRCmoUJ60MWaL_IABPXAfLysyAKtm8p0i7jBOwflbdSDPK1suXrt6fUNlHHIZN7Aa3Ris_Qb0y7MeR0bF8cT_YctqMlawSGvptdaLaS16Rty0WfoOnJrPFcU6TcB_ODbeLdVL0qZ7_gWa2jTCeg1t1MuQsruHhwrrRVKTwcY1qsJcxOwJJ2sBvJjPJPpbdje1823ryh4Xm06zIH9JB0w2gjlLpWRCkRnvScIkcJpcUtwq85sEioakbBW_rwR9KxaicC2PYYD__ql7gQyicpmR18lvQisoRG1NURaq6jP924RLTvmfsbEqlvBq2h_V1eGRu3Afngvsq6_yxtNM8wv82jdJLMvnQYRNY1Ro8-SBC2d2RR6_pPDBwXP2MKFOirsjkPgTCbYF4Sy_hfXjE2pyqhyxZTLfBN1Bqsx_oWiqtjIsppD76EvaYd8MJ2rCekuBc72hUYIQLswojj7XmFjyaOu5vEUv4NdoxA-z_plABz7iafaB83zHDKDK0fiGA-nXIwPlxIaqlJspCWTlMZITY5-qmwzv_JrAIfONVNZ5-3Of_GyxtL8GwV2TYKr8vEkwJPLJgIF4ntsMUge6cjH0z8BV95KmsEhr4Q'></script></head><body>
+<header><h1>Biochemistry – Chapter Quizzes</h1><p>Pick a week, answer, and get instant feedback with explanations.</p></header>
+<nav id="nav"></nav>
+<main><div class="bar"><span id="t"></span><span>Score: <b id="s">0</b> / <b id="n">0</b></span><button id="r">Restart</button></div>
+<div id="qs"></div><div class="fin" id="f"></div></main>
+<script>
+var D={
+"Wk 1 Purines":[
+["Which enzyme catalyses the committed, rate-limiting step of de novo purine synthesis?",["PRPP synthetase","Glutamine-PRPP amidotransferase","Adenylosuccinate lyase","IMP dehydrogenase"],1,"It is feedback-inhibited by IMP, AMP and GMP and activated by PRPP."],
+["Which atom of the purine ring is donated by aspartate?",["N1","C2","N3","C6"],0,"N1 = Asp; C2 and C8 = formyl-THF; N3 and N9 = Gln; C4, C5, N7 = Gly; C6 = CO₂."],
+["Conversion of IMP to AMP requires which energy source and amino group donor?",["ATP and glutamine","GTP and aspartate","NAD⁺ and glutamine","ATP and aspartate"],1,"AMP synthesis uses GTP + Asp (adenylosuccinate); GMP synthesis uses ATP + Gln. This reciprocity balances the pools."],
+["A boy bites his lips and fingers, has dystonia and hyperuricaemia. Which enzyme is deficient?",["APRT","Adenosine deaminase","HGPRT","Xanthine oxidase"],2,"Lesch–Nyhan syndrome: X-linked recessive HGPRT deficiency."],
+["Why is uric acid raised in Lesch–Nyhan syndrome?",["Reduced renal excretion","Unused PRPP accumulates and drives de novo synthesis","Xanthine oxidase overactivity","Absent uricase"],1,"Failed salvage leaves PRPP free, which stimulates the amidotransferase and increases purine production and breakdown."],
+["Allopurinol lowers serum urate by:",["Blocking renal urate reabsorption","Inhibiting xanthine oxidase","Converting urate to allantoin","Inhibiting IL-1"],1,"Xanthine oxidase converts hypoxanthine → xanthine → urate. Probenecid is the uricosuric; pegloticase is the uricase."],
+["Synovial fluid from a gouty joint shows:",["Rhomboid, positively birefringent crystals","Needle-shaped, negatively birefringent crystals","Cholesterol crystals","Calcium oxalate envelopes"],1,"Monosodium urate crystals are needle-shaped and strongly negatively birefringent. Rhomboid positive = pseudogout (CPPD)."],
+["An infant has recurrent severe infections and lymphopenia; dATP is raised. The defect is:",["PNP","ADA","HGPRT","IMP dehydrogenase"],1,"ADA deficiency → dATP accumulates → inhibits ribonucleotide reductase → lymphocyte death → SCID."],
+["Which drug increases renal urate excretion?",["Probenecid","Allopurinol","Febuxostat","Colchicine"],0,"Probenecid blocks proximal tubular urate reabsorption."],
+["Which cytokine produced after NLRP3 inflammasome activation drives acute gout inflammation?",["IL-2","IL-1β","IFN-γ","IL-4"],1,"Urate crystals → NLRP3 → caspase-1 → IL-1β → neutrophil recruitment."],
+["PRPP synthetase is inhibited by:",["Inorganic phosphate","ADP and GDP","Glutamine","Ribose-5-phosphate"],1,"Pi activates it; purine nucleotides (ADP, GDP) inhibit it. Superactive PRPP synthetase causes gout."],
+["Which enzyme salvages hypoxanthine and guanine?",["HGPRT","APRT","Xanthine oxidase","PNP"],0,"HGPRT: hypoxanthine → IMP, guanine → GMP. APRT: adenine → AMP."],
+["Humans end purine breakdown at uric acid because they lack:",["Xanthine oxidase","Uricase","Adenosine deaminase","HGPRT"],1,"Uricase converts urate to allantoin in most mammals; pegloticase is recombinant uricase."],
+["Which drug class raises urate by reducing renal excretion?",["Thiazide diuretics","Probenecid","Allopurinol","Losartan"],0,"Thiazides, loop diuretics, low-dose aspirin, lactic acidosis and ketoacidosis all reduce urate excretion."],
+["IMP dehydrogenase catalyses:",["IMP → XMP using NAD⁺","IMP → AMP using GTP","XMP → GMP","PRPP → IMP"],0,"First step toward GMP; GMP synthetase then aminates XMP using Gln and ATP."]],
+"Wk 2 Pyrimidines":[
+["CPS II is located in the ______ and is inhibited by ______.",["mitochondria; N-acetylglutamate","cytosol; UTP","cytosol; PRPP","mitochondria; UTP"],1,"CPS II (cytosol, glutamine as N source) is the regulated step; UTP is the feedback inhibitor, ATP/PRPP activate."],
+["Which multifunctional enzyme is deficient in hereditary orotic aciduria?",["CAD","UMP synthase","Dihydroorotate dehydrogenase","Thymidylate synthase"],1,"UMP synthase = orotate phosphoribosyltransferase + OMP decarboxylase."],
+["Infant: megaloblastic anaemia unresponsive to B12/folate, orotate in urine, normal ammonia. Treatment?",["Low-protein diet","Uridine","Folic acid","Sodium benzoate"],1,"Uridine bypasses the block via salvage to UMP and inhibits CPS II, reducing orotate."],
+["Which finding best separates OTC deficiency from orotic aciduria?",["Orotic aciduria","Megaloblastic anaemia","Hyperammonaemia","Low uridine"],2,"Both raise urine orotate; only OTC deficiency raises ammonia (and lowers BUN)."],
+["The methyl group of dTMP is donated by:",["SAM","N⁵-methyl-THF","N⁵,N¹⁰-methylene-THF","Biotin"],2,"Thymidylate synthase uses methylene-THF, producing DHF, which DHFR regenerates to THF."],
+["5-Fluorouracil exerts its effect by inhibiting:",["DHFR","Thymidylate synthase","CPS II","IMP dehydrogenase"],1,"5-FU (via FdUMP) blocks thymidylate synthase; methotrexate blocks DHFR."],
+["Dihydroorotate dehydrogenase is found:",["In the cytosol","On the outer mitochondrial membrane","On the inner mitochondrial membrane","In the nucleus"],2,"It is the one mitochondrial step of pyrimidine synthesis; electrons go to ubiquinone."],
+["UTP is converted to CTP by:",["ATCase","CTP synthetase using glutamine and ATP","UMP/CMP kinase","CPS II"],1,"CTP synthetase aminates UTP, with glutamine as the nitrogen donor."],
+["Thymine catabolism yields:",["β-aminoisobutyrate","Uric acid","Allantoin","Urea only"],0,"Pyrimidine breakdown gives soluble products (β-alanine, β-aminoisobutyrate, CO₂, NH₃); no uric acid."],
+["Compared with purine synthesis, pyrimidine synthesis:",["Builds the ring on PRPP","Builds the ring first, then attaches it to PRPP","Starts with glycine","Makes IMP first"],1,"Orotate is formed first; OMP arises when orotate reacts with PRPP."],
+["CPS II uses which nitrogen source?",["Free ammonia","Glutamine","Aspartate","Glycine"],1,"CPS I uses ammonia (urea cycle, activated by N-acetylglutamate); CPS II uses glutamine."],
+["The CAD protein contains:",["CPS II, ATCase, dihydroorotase","OPRT and OMP decarboxylase","DHODH, OPRT, ODC","Thymidylate synthase, DHFR, TK"],0,"CAD = steps 1–3; UMP synthase = steps 5–6."],
+["Methotrexate inhibits:",["Thymidylate synthase","DHFR","CPS II","Ribonucleotide reductase"],1,"It blocks regeneration of THF from DHF, depleting thymidylate and purines."],
+["Cytosine catabolism begins with:",["Reduction to dihydrocytosine","Deamination to uracil","Hydrolysis to β-alanine","Oxidation to orotate"],1,"Cytosine → uracil → dihydrouracil → N-carbamoyl-β-alanine → β-alanine."],
+["Urinary orotate with raised ammonia and low BUN suggests:",["UMP synthase deficiency","OTC deficiency","HGPRT deficiency","ADA deficiency"],1,"Excess mitochondrial carbamoyl phosphate enters the cytosolic pyrimidine pathway, so orotate rises."]],
+"Wk 3 Transport":[
+["The Na⁺/K⁺-ATPase moves:",["2 Na⁺ out, 3 K⁺ in","3 Na⁺ out, 2 K⁺ in","3 Na⁺ in, 2 K⁺ out","1 Na⁺ out, 1 K⁺ in"],1,"It sits on the basolateral membrane and creates the Na⁺ gradient for secondary active transport."],
+["Which transporter takes glucose across the apical enterocyte membrane?",["GLUT2","SGLT1","GLUT5","GLUT4"],1,"SGLT1 cotransports glucose/galactose with Na⁺; GLUT2 is basolateral."],
+["Fructose is absorbed by:",["SGLT1, secondary active","GLUT5, facilitated diffusion","GLUT2 on the apical side","PEPT1"],1,"GLUT5 is apical and Na⁺-independent."],
+["Cholera toxin causes diarrhoea by:",["Inhibiting Gi","ADP-ribosylating Gsα, raising cAMP","Inactivating EF-2","Blocking SGLT1"],1,"↑cAMP opens CFTR → Cl⁻, Na⁺ and water secretion."],
+["Oral rehydration solution works because:",["It blocks the toxin","Na⁺–glucose cotransport remains intact","It inhibits CFTR","It raises cAMP"],1,"SGLT1 pulls in glucose and Na⁺, and water follows osmotically."],
+["Which basolateral transporter loads Cl⁻ into the cell for secretion?",["NKCC1","SGLT1","Na⁺/H⁺ exchanger","PEPT1"],0,"NKCC1 (Na⁺-K⁺-2Cl⁻) accumulates Cl⁻, which exits apically through CFTR."],
+["Watery diarrhoea, hypokalaemia and achlorhydria suggest a tumour secreting:",["Gastrin","Somatostatin","VIP","Secretin"],2,"VIPoma, WDHA syndrome."],
+["Which hormone stimulates pancreatic bicarbonate secretion?",["CCK","Gastrin","Secretin","Somatostatin"],2,"Secretin → bicarbonate; CCK → enzymes and gallbladder contraction."],
+["Absorbed chylomicrons enter the:",["Capillaries","Lacteals","Portal vein","Bile canaliculi"],1,"Water-soluble nutrients go via capillaries; chylomicrons via lacteals."],
+["Paracellular transport depends mainly on:",["ATP hydrolysis","Carrier saturation","Tight-junction permeability and gradients","Endocytosis"],2,"Water, some ions and K⁺ pass between cells."],
+["Which process needs neither a carrier nor ATP?",["Simple diffusion","Facilitated diffusion","Primary active transport","Secondary active transport"],0,"Facilitated diffusion needs a carrier or channel and is saturable."],
+["SGLT1 carries how many Na⁺ per glucose?",["1","2","3","0"],1,"Two Na⁺ per glucose or galactose, driven by the Na⁺ gradient."],
+["Which structure forms the brush border?",["Villi","Microvilli","Plicae circulares","Lacteals"],1,"Microvilli carry digestive enzymes and transporters."],
+["Which hormone raises glucose-dependent insulin secretion and slows gastric emptying?",["GLP-1","Gastrin","VIP","Secretin"],0,"GIP also raises insulin secretion, but GLP-1 is the one that slows gastric emptying."],
+["CFTR is:",["An ATP-regulated Cl⁻ channel","A Na⁺ channel","A glucose carrier","A K⁺ pump"],0,"Defective CFTR causes cystic fibrosis; it also regulates bicarbonate transport."]],
+"Wk 4 Digestion":[
+["Which brush-border enzyme cleaves α-1,6 branch points?",["Maltase only","Isomaltase","Lactase","Trehalase"],1,"Amylases cannot cut α-1,6 bonds; isomaltase (sucrase-isomaltase) does."],
+["Lactose intolerance typically shows:",["Reduced breath hydrogen","Increased breath hydrogen","Steatorrhoea","Hyperammonaemia"],1,"Unabsorbed lactose is fermented by bacteria (H₂, CO₂, acids) and holds water osmotically."],
+["Severe diarrhoea after glucose or galactose but not fructose suggests:",["GLUT5 defect","SGLT1 defect","GLUT2 defect","Lactase excess"],1,"Glucose-galactose malabsorption is an SGLT1 defect; GLUT5 still absorbs fructose."],
+["The main role of bile salts in fat digestion:",["Hydrolyse triglycerides","Emulsify and form micelles","Activate pepsin","Synthesise chylomicrons"],1,"They are amphipathic detergents; pancreatic lipase does the hydrolysis."],
+["Colipase:",["Is secreted active and breaks TAG","Anchors pancreatic lipase at the lipid–water interface","Absorbs cholesterol","Makes micelles"],1,"Secreted as procolipase and activated by trypsin; overcomes bile-salt inhibition of lipase."],
+["Child with steatorrhoea, ataxia, vitamin E deficiency and no chylomicrons has a defect in:",["LPL","MTP","ApoC-II","Lactase"],1,"Abetalipoproteinaemia: MTP cannot load lipid onto ApoB."],
+["Which activates lipoprotein lipase on chylomicrons?",["ApoB-48","ApoC-II","ApoE","ApoA-I"],1,"ApoC-II is the LPL activator; ApoE mediates remnant uptake by the liver."],
+["Medium-chain fatty acids are absorbed mainly via:",["Lymph in chylomicrons","Portal blood bound to albumin","VLDL","Micelles only"],1,"They are more water-soluble and need neither micelles nor chylomicrons."],
+["Which enzyme initiates activation of pancreatic zymogens?",["Pepsin","Enteropeptidase","Chymotrypsin","Elastase"],1,"Enteropeptidase (duodenal brush border) converts trypsinogen to trypsin."],
+["Cystinuria impairs transport of:",["Tryptophan and neutral amino acids","Cystine, ornithine, lysine, arginine","Glycine and proline","Glutamate only"],1,"“COLA”; the clinical result is cystine stones. Hartnup affects neutral amino acids."],
+["Salivary amylase is inactivated by:",["Gastric acid","Bile","Trypsin","Bicarbonate"],0,"It works best at near-neutral pH."],
+["Pancreatic lipase hydrolyses triglyceride at positions:",["1 and 3","2 only","1 and 2","All three"],0,"Products: 2-monoacylglycerol + 2 free fatty acids."],
+["Bile salts are mainly reabsorbed in the:",["Duodenum","Jejunum","Terminal ileum","Colon"],2,"About 95% recycle (enterohepatic circulation); ileal resection causes fat malabsorption."],
+["Pepsin preferentially cleaves near:",["Lys and Arg","Aromatic residues","Small neutral residues","C-terminal basic residues"],1,"Trypsin cleaves after Lys/Arg; elastase near small neutral residues."],
+["Dipeptides and tripeptides enter enterocytes via:",["PEPT1 with H⁺","SGLT1","GLUT5","NKCC1"],0,"Intracellular peptidases then release amino acids for basolateral export."]],
+"Wk 5 Fat-sol. Vit":[
+["The earliest classic sign of vitamin A deficiency is:",["Rickets","Night blindness","Haemolysis","Prolonged PT"],1,"Impaired regeneration of rhodopsin. Then xerophthalmia and Bitot spots."],
+["In the visual cycle, light converts:",["All-trans to 11-cis-retinal","11-cis- to all-trans-retinal","Retinol to retinoic acid","Opsin to transducin"],1,"This triggers transducin → PDE → ↓cGMP → channel closure → hyperpolarisation."],
+["Where is 25(OH)D converted to calcitriol?",["Skin","Liver","Kidney","Intestine"],2,"By 1α-hydroxylase (CYP27B1); the liver makes calcidiol by 25-hydroxylase."],
+["Which stimulates renal 1α-hydroxylase?",["FGF23","PTH","Calcitriol","High phosphate"],1,"PTH and low phosphate stimulate it; FGF23, high phosphate and calcitriol inhibit."],
+["Typical labs in nutritional vitamin D deficiency:",["↑Ca, ↓PTH","↓25(OH)D, ↑PTH, ↑ALP","↑25(OH)D, ↓ALP","Normal PTH, ↑phosphate"],1,"Phosphate is usually low; calcium low or normal."],
+["Vitamin D toxicity produces:",["Hypocalcaemia","Hypercalcaemia","Hypophosphataemia only","Bleeding"],1,"Symptoms: nausea, polyuria, polydipsia, confusion, stones, nephrocalcinosis."],
+["Vitamin E deficiency causes:",["Scurvy","Ataxia, neuropathy and haemolytic anaemia","Night blindness","Hypercalcaemia"],1,"It protects PUFA in membranes from lipid peroxidation."],
+["Which coagulation factors depend on vitamin K?",["II, VII, IX, X","V, VIII, XI, XII","I, V, VIII, XIII","XI and XII only"],0,"Plus proteins C, S and Z; γ-carboxylation allows Ca²⁺ binding."],
+["Warfarin inhibits:",["γ-glutamyl carboxylase","Vitamin K epoxide reductase (VKORC1)","Thrombin","Antithrombin"],1,"Recycling of vitamin K is blocked, so functional factors fall; existing ones are not destroyed."],
+["Why is PT the first test to lengthen in vitamin K deficiency?",["Factor VII has the shortest half-life","Factor X is first affected","Fibrinogen falls","Platelets drop"],0,"PT reflects the extrinsic pathway (factor VII)."],
+["Retinol is carried in blood bound to:",["Albumin only","RBP with transthyretin","Transferrin","LDL"],1,"The complex prevents renal filtration."],
+["Retinoic acid acts through:",["RAR/RXR nuclear receptors","G-protein receptors","Tyrosine kinases","Ion channels"],0,"It regulates epithelial differentiation, growth and development."],
+["Which form of vitamin A is teratogenic in excess?",["Preformed retinoids","Dietary β-carotene","Dietary fibre","Retinal in rods"],0,"Retinoids are avoided in pregnancy; carotenoid intake is low risk."],
+["Rickets features include:",["Rachitic rosary and bowed legs","Corkscrew hair","Night blindness","Prolonged PT"],0,"Defective mineralisation of growing bone."],
+["Haemorrhagic disease of the newborn is prevented by:",["Vitamin K at birth","Vitamin E","Vitamin D","Folate"],0,"Limited placental transfer, sterile gut, low milk K and low stores."]],
+"Wk 6 Water-sol. Vit":[
+["An alcoholic with confusion, ataxia and ophthalmoplegia needs:",["Glucose first","Thiamine before or with glucose","Folate","Vitamin C"],1,"Wernicke encephalopathy (thiamine deficiency). Glucose alone can precipitate or worsen it."],
+["Dermatitis, diarrhoea and dementia in carcinoid syndrome occur because:",["Tryptophan is diverted to serotonin","B12 is malabsorbed","Folate is trapped","Biotin is bound"],0,"Less tryptophan is available for niacin synthesis → pellagra."],
+["Isoniazid therapy can cause neuropathy and sideroblastic anaemia by depleting:",["B1","B6 (PLP)","B12","Biotin"],1,"PLP is needed for ALA synthase (heme) and for neurotransmitter synthesis."],
+["Large intake of raw egg whites causes deficiency of:",["Biotin","Thiamine","Folate","Vitamin C"],0,"Avidin binds biotin; cooking denatures it."],
+["Raised methylmalonic acid with raised homocysteine and macrocytosis indicates:",["Folate deficiency","B12 deficiency","B6 deficiency","Iron deficiency"],1,"Folate deficiency raises homocysteine but MMA stays normal."],
+["The methyl-folate trap means that in B12 deficiency:",["Folate cannot leave N⁵-methyl-THF","Folate is excreted","THF is overproduced","Methionine is increased"],0,"Methionine synthase stalls; other THF forms fall; folate fixes the anaemia but not the neurology."],
+["Vitamin B12 is absorbed in the:",["Duodenum with haptocorrin","Jejunum without IF","Terminal ileum bound to intrinsic factor","Stomach"],2,"Intrinsic factor comes from parietal cells; the complex binds ileal receptors."],
+["Vitamin C is required for:",["Prolyl and lysyl hydroxylase","Transketolase","ALA synthase","Pyruvate carboxylase"],0,"Collagen hydroxylation; deficiency = scurvy (corkscrew hairs, bleeding gums)."],
+["How does vitamin C improve non-haem iron absorption?",["Oxidises Fe²⁺ to Fe³⁺","Reduces Fe³⁺ to Fe²⁺","Binds ferritin","Inhibits hepcidin"],1,"Fe²⁺ is the form transported across the enterocyte."],
+["Which cofactor-derived coenzyme is part of succinate dehydrogenase?",["TPP","FAD (B2)","NAD⁺ (B3)","PLP"],1,"FAD from riboflavin; deficiency → angular stomatitis, glossitis."],
+["Thiamine is required for:",["Transketolase and PDH","Prolyl hydroxylase","ALA synthase","Methionine synthase"],0,"Also α-ketoglutarate dehydrogenase and branched-chain ketoacid dehydrogenase."],
+["The 4 Ds of pellagra are:",["Dermatitis, diarrhoea, dementia, death","Dysphagia, dyspnoea, diplopia, death","Dermatitis, dysuria, dwarfism, death","Diarrhoea, dystonia, deafness, death"],0,"Photosensitive symmetrical dermatitis (Casal necklace), GI epithelial damage, neuro decline."],
+["Biotin is a cofactor for:",["Pyruvate carboxylase","Pyruvate dehydrogenase","Transaminases","Methionine synthase"],0,"Also acetyl-CoA carboxylase and propionyl-CoA carboxylase."],
+["Subacute combined degeneration results from:",["B12 deficiency","Folate deficiency","Thiamine deficiency","Vitamin C deficiency"],0,"Demyelination of posterior columns and lateral corticospinal tracts."],
+["Folic acid before conception prevents:",["Neural tube defects","Rickets","Pellagra","Scurvy"],0,"Neural tube closure occurs very early in pregnancy."]]
+};
+D["Wk 1 Purines"]=D["Wk 1 Purines"].concat([
+["Which atom of the purine ring is derived from CO₂?",["N7","C6","C8","N3"],1,"C6 = CO₂; C4, C5 and N7 = glycine; C2 and C8 = N¹⁰-formyl-THF; N3 and N9 = glutamine; N1 = aspartate."],
+["Which two purine ring nitrogens come from glutamine?",["N1 and N7","N3 and N9","C2 and C8","C4 and C5"],1,"Glutamine amide nitrogen supplies N3 and N9; the first (committed) step also uses glutamine."],
+["Ribose-5-phosphate for nucleotide synthesis is mainly generated by:",["Glycolysis","Pentose phosphate pathway","Urea cycle","β-Oxidation"],1,"The oxidative and non-oxidative phases of the pentose phosphate pathway supply ribose-5-phosphate."],
+["PRPP synthetase transfers which group from ATP to ribose-5-phosphate?",["Phosphate","Pyrophosphate","Adenosine","Amino group"],1,"Ribose-5-P + ATP → PRPP + AMP; the pyrophosphate group is transferred, so AMP (not ADP) is released."],
+["Which enzyme releases fumarate during AMP synthesis from IMP?",["Adenylosuccinate lyase","IMP dehydrogenase","GMP synthetase","HGPRT"],0,"Adenylosuccinate → AMP + fumarate; aspartate donates its amino group, leaving fumarate."],
+["Mycophenolic acid is an immunosuppressant that acts by inhibiting:",["IMP dehydrogenase","Xanthine oxidase","HGPRT","Adenosine deaminase"],0,"Blocking IMP → XMP depletes guanine nucleotides, which particularly hurts proliferating lymphocytes."],
+["Hydroxyurea reduces DNA synthesis by inhibiting:",["Ribonucleotide reductase","Thymidylate synthase","DHFR","PRPP synthetase"],0,"Ribonucleotide reductase converts ribonucleoside diphosphates to deoxyribonucleoside diphosphates."],
+["Adenine is salvaged to AMP by:",["APRT","HGPRT","PNP","ADA"],0,"APRT: adenine + PRPP → AMP + PPi. HGPRT handles hypoxanthine and guanine."],
+["A man develops sudden severe pain, redness and swelling of the first MTP joint after heavy alcohol and red meat intake. Which compound has precipitated?",["Calcium pyrophosphate","Monosodium urate","Calcium oxalate","Cholesterol"],1,"Acute gout (podagra): monosodium urate crystals in the joint."],
+["Colchicine relieves an acute gout attack by:",["Inhibiting xanthine oxidase","Blocking microtubule polymerisation and neutrophil migration","Increasing renal urate excretion","Degrading urate to allantoin"],1,"It does not lower serum urate; it only dampens the inflammatory response."],
+["Tumour lysis syndrome causes hyperuricaemia mainly through:",["Increased nucleic acid breakdown","Reduced HGPRT","Increased PRPP synthetase","Reduced renal blood flow only"],0,"Massive cell death releases nucleic acids that are catabolised to urate; rasburicase (recombinant uricase) is used."],
+["Which deficiency causes a predominantly T-cell immunodeficiency with LOW serum uric acid?",["PNP","HGPRT","APRT","Glutamine-PRPP amidotransferase"],0,"PNP is needed to convert inosine and guanosine to bases; dGTP accumulates in T cells and urate falls."],
+["Xanthinuria (xanthine oxidase deficiency) is characterised by:",["Low serum urate and xanthine stones","High urate and tophi","Orotic acid in urine","Hyperammonaemia"],0,"Hypoxanthine and xanthine cannot be converted to urate, so they accumulate and are excreted."],
+["During allopurinol therapy which purines accumulate in plasma and urine?",["Hypoxanthine and xanthine","Uric acid","Allantoin","Orotate"],0,"They are more soluble than urate, so urate crystal deposition is reduced."],
+["Why must the dose of azathioprine or 6-mercaptopurine be reduced when given with allopurinol?",["Xanthine oxidase normally inactivates 6-MP","Allopurinol induces HGPRT","Allopurinol blocks PRPP","Both drugs are uricosuric"],0,"Inhibiting xanthine oxidase slows 6-MP breakdown and raises its toxicity."],
+["Which of the following causes urate overproduction (primary gout)?",["Increased PRPP synthetase activity","Increased HGPRT activity","Excess uricase","Excess APRT"],0,"Superactive PRPP synthetase increases PRPP, driving de novo purine synthesis and urate formation."],
+["Hyperuricaemia is conventionally defined as serum urate above about:",["7 mg/dL in men","3 mg/dL","12 mg/dL","1 mg/dL"],0,"About 7 mg/dL in men and 6 mg/dL in women; not everyone with hyperuricaemia develops gout."],
+["Pegloticase lowers urate by:",["Blocking tubular reabsorption","Converting urate to the more soluble allantoin","Inhibiting xanthine oxidase","Blocking IL-1"],1,"It is a recombinant uricase, used in refractory gout."],
+["In most mammals the end product of purine catabolism is:",["Allantoin","Urea","Uric acid","Xanthine"],0,"Uricase converts urate to allantoin; humans lack functional uricase."],
+["Adenosine differs from AMP in that adenosine:",["Lacks the phosphate group","Lacks the ribose","Contains deoxyribose","Contains uracil"],0,"Nucleoside = base + sugar; nucleotide = base + sugar + phosphate."]
+]);
+D["Wk 2 Pyrimidines"]=D["Wk 2 Pyrimidines"].concat([
+["Carbamoyl phosphate condenses with which amino acid in pyrimidine synthesis?",["Glycine","Aspartate","Glutamate","Serine"],1,"Aspartate transcarbamoylase (ATCase) forms carbamoyl aspartate."],
+["Dihydroorotase catalyses:",["Carbamoyl aspartate → dihydroorotate","Dihydroorotate → orotate","Orotate → OMP","OMP → UMP"],0,"Ring closure by cyclisation of carbamoyl aspartate."],
+["Orotate phosphoribosyltransferase converts orotate to:",["UMP","OMP","CMP","dUMP"],1,"Orotate + PRPP → OMP + PPi."],
+["OMP decarboxylase forms:",["UMP","UTP","CTP","dTMP"],0,"OMP → UMP + CO₂. Together with OPRT it forms UMP synthase."],
+["The pyrimidine ring is derived from:",["Carbamoyl phosphate and aspartate","Glycine, formyl-THF and glutamine","Glycine only","Aspartate and glycine"],0,"Carbamoyl phosphate (from Gln + CO₂ + 2 ATP) supplies N3 and C2; aspartate supplies the rest."],
+["CPS II is activated by:",["PRPP","UTP","N-acetylglutamate","Orotate"],0,"PRPP and ATP activate; UTP inhibits. N-acetylglutamate activates CPS I (urea cycle)."],
+["Leflunomide / teriflunomide act by inhibiting:",["Dihydroorotate dehydrogenase","Thymidylate synthase","CPS II","OMP decarboxylase"],0,"Blocking DHODH limits pyrimidine supply to proliferating lymphocytes."],
+["Ribonucleotide reductase converts:",["Ribonucleoside diphosphates to deoxyribonucleoside diphosphates","dUMP to dTMP","UTP to CTP","Orotate to OMP"],0,"It supplies dNDPs for DNA synthesis; it is inhibited by dATP and hydroxyurea."],
+["During dTMP synthesis, the folate cofactor is converted to:",["N⁵-methyl-THF","Dihydrofolate (DHF)","Folic acid","N¹⁰-formyl-THF"],1,"Methylene-THF donates its carbon and is oxidised to DHF; DHFR regenerates THF using NADPH."],
+["Trimethoprim is an antibacterial because it selectively inhibits:",["Bacterial DHFR","Human DHFR","Thymidylate synthase","Bacterial CPS"],0,"It depletes bacterial tetrahydrofolate, so thymidylate and purines fall."],
+["Hereditary orotic aciduria is inherited as:",["Autosomal recessive","X-linked recessive","Autosomal dominant","Mitochondrial"],0,"It is a rare autosomal recessive defect of UMP synthase."],
+["Why does uridine treatment lower urinary orotate?",["UMP/UTP formed feeds back to inhibit CPS II","It inhibits OMP decarboxylase","It activates ATCase","It is converted to ammonia"],0,"Uridine is salvaged to UMP and UTP; UTP inhibits CPS II, so less orotate is made."],
+["Allopurinol therapy can produce orotic aciduria by:",["Inhibiting OMP decarboxylase via oxypurinol ribonucleotide","Inhibiting CPS I","Activating DHODH","Blocking uridine kinase"],0,"This is a known side effect, with no megaloblastic anaemia in most patients."],
+["Megaloblastic anaemia in orotic aciduria does not respond to B12 or folate because:",["The block is in pyrimidine nucleotide synthesis, not vitamin supply","The patient cannot absorb B12","DHFR is absent","Purines are absent"],0,"Without UMP, DNA/RNA synthesis fails; only uridine corrects it."],
+["Rapidly dividing tissues (marrow, gut, hair follicles) are most affected by 5-FU and methotrexate because they:",["Depend heavily on thymidylate and nucleotide synthesis","Lack DHFR","Have no salvage pathway","Contain uricase"],0,"Both drugs deplete dTMP, so DNA synthesis in dividing cells stalls."],
+["UDP-glucose, a pyrimidine nucleotide derivative, is used for:",["Glycogen synthesis","Fatty acid synthesis","Urea synthesis","Heme synthesis"],0,"UTP supports glycogen synthesis; CTP supports phospholipid synthesis."],
+["Which pyrimidine synthesis enzyme is mitochondrial?",["Dihydroorotate dehydrogenase","ATCase","Dihydroorotase","OMP decarboxylase"],0,"DHODH sits on the inner mitochondrial membrane; the other steps are cytosolic."],
+["In bacteria the major regulated enzyme of pyrimidine synthesis is:",["ATCase (inhibited by CTP, activated by ATP)","CPS II","Orotase","DHODH"],0,"In mammals the regulated step is CPS II (part of CAD)."],
+["Which is NOT a product of uracil degradation?",["Uric acid","β-Alanine","CO₂","NH₃"],0,"Uracil → dihydrouracil → N-carbamoyl-β-alanine → β-alanine + CO₂ + NH₃."]
+]);
+D["Wk 3 Transport"]=D["Wk 3 Transport"].concat([
+["Ouabain and digoxin inhibit:",["Na⁺/K⁺-ATPase","SGLT1","GLUT5","CFTR"],0,"Inhibiting the pump collapses the Na⁺ gradient and therefore secondary active transport."],
+["GLUT2 is located on the:",["Basolateral membrane of enterocytes","Apical membrane","Nuclear membrane","Brush border"],0,"GLUT2 exports glucose, galactose and fructose into blood by facilitated diffusion."],
+["Secondary active transport is driven by:",["ATP bound to the carrier","An ion gradient, usually Na⁺","Concentration gradient of the substrate alone","Endocytosis"],1,"The Na⁺ gradient is maintained by the Na⁺/K⁺-ATPase."],
+["The Na⁺/H⁺ exchanger is an example of:",["Antiport","Symport","Simple diffusion","Uniport"],0,"Na⁺ moves in while H⁺ moves out."],
+["Which transporter is Na⁺-independent?",["GLUT5","SGLT1","NKCC1","Na⁺/H⁺ exchanger"],0,"GLUT5 moves fructose by facilitated diffusion."],
+["Cholera toxin binds to which receptor on enterocytes?",["GM1 ganglioside","CFTR","SGLT1","LDL receptor"],0,"It then ADP-ribosylates Gsα, raising cAMP."],
+["Why does oral rehydration solution contain glucose?",["To drive Na⁺ uptake through SGLT1","To block CFTR","To neutralise toxin","To lower cAMP"],0,"Glucose–Na⁺ cotransport pulls water in osmotically."],
+["Secretin release is stimulated mainly by:",["Acid in the duodenum","Fat in the ileum","Gastrin","Vagal stimulation of the colon"],0,"Duodenal acid → secretin → pancreatic bicarbonate."],
+["CCK release is stimulated by:",["Fatty acids and amino acids in the duodenum","High pH","Glucose in the colon","Bicarbonate"],0,"CCK triggers pancreatic enzyme secretion and gallbladder contraction."],
+["Gastrin stimulates:",["Parietal cell H⁺ secretion","Pancreatic bicarbonate secretion","Colonic water secretion","Gallbladder relaxation"],0,"G cells in the antrum release gastrin."],
+["Zollinger–Ellison syndrome is due to a tumour secreting:",["Gastrin","VIP","Somatostatin","Secretin"],0,"Excess acid → peptic ulcers and diarrhoea."],
+["Pancreatic insufficiency in cystic fibrosis mainly causes malabsorption of:",["Fat and fat-soluble vitamins","Glucose","Fructose","Water-soluble vitamins only"],0,"Thick secretions block ducts, reducing lipase delivery."],
+["Which structure in a villus takes up chylomicrons?",["Lacteal","Capillary","Crypt","Peyer patch"],0,"Chylomicrons are too large for capillaries."],
+["The apical surface of an enterocyte faces the:",["Intestinal lumen","Blood capillary","Lamina propria","Basement membrane"],0,"The basolateral surface faces blood."],
+["Aldosterone-sensitive electrogenic Na⁺ absorption through ENaC occurs mainly in the:",["Distal colon","Duodenum","Jejunum","Stomach"],0,"ENaC absorbs Na⁺ in the distal colon."],
+["In the small intestine K⁺ is absorbed mainly by:",["Paracellular passive movement","SGLT1","GLUT5","Endocytosis"],0,"The colon can absorb or secrete K⁺."],
+["Water absorption in the intestine occurs mainly by:",["Osmosis following solute absorption","Primary active transport of water","Endocytosis","Carrier-mediated transport"],0,"Absorbed solutes create the osmotic gradient."],
+["Enterocyte endocytosis is important for absorption of:",["Some macromolecules such as neonatal immunoglobulins","Glucose","Chloride","Fructose"],0,"A specialised, minor route."],
+["The Na⁺/K⁺-ATPase uses one ATP to move:",["3 Na⁺ out and 2 K⁺ in","2 Na⁺ out and 3 K⁺ in","3 Na⁺ in and 2 K⁺ out","1 Na⁺ and 1 K⁺"],0,"It is electrogenic and creates the low intracellular Na⁺."],
+["VIP produces secretory diarrhoea by:",["Raising cAMP and stimulating Cl⁻ secretion","Inhibiting NKCC1","Blocking CFTR","Inhibiting Gs"],0,"VIP acts through Gs-coupled receptors; the mechanism resembles cholera."]
+]);
+D["Wk 4 Digestion"]=D["Wk 4 Digestion"].concat([
+["Amylose is a chain of glucose linked by:",["α-1,4 bonds","α-1,6 bonds","β-1,4 bonds","β-1,6 bonds"],0,"Amylopectin has α-1,4 chains with α-1,6 branch points; cellulose is β-1,4."],
+["Humans cannot digest cellulose because they lack:",["An enzyme that hydrolyses β-1,4 bonds","Amylase","Lactase","Isomaltase"],0,"Cellulose acts as dietary fibre."],
+["The main products of salivary and pancreatic amylase are:",["Maltose, maltotriose and α-limit dextrins","Glucose only","Fructose and galactose","Sucrose and lactose"],0,"Amylase cleaves α-1,4 bonds only."],
+["Sucrase hydrolyses sucrose into:",["Glucose and fructose","Glucose and galactose","Two glucose","Galactose and fructose"],0,"Sucrase-isomaltase is a brush-border enzyme."],
+["Sucrase-isomaltase deficiency causes:",["Osmotic diarrhoea after sucrose","Steatorrhoea","Hyperammonaemia","Cystine stones"],0,"Undigested sugar is osmotically active and fermented by bacteria."],
+["Coeliac disease causes malabsorption through:",["Villous atrophy","Gastric acid loss","Lipase deficiency","Bile duct stones"],0,"Gluten-triggered immune injury flattens villi and reduces absorptive surface."],
+["Lingual and gastric lipases are most important in:",["Neonates and infants","Patients with ileal resection","Pernicious anaemia","Hartnup disease"],0,"They remain active at gastric pH."],
+["Phospholipase A₂ removes the fatty acid at:",["The sn-2 position","The sn-1 position only","The sn-3 position","Both ends"],0,"It yields lysophospholipid and a free fatty acid; trypsin activates the proenzyme."],
+["Cholesterol esterase hydrolyses:",["Cholesteryl esters","Triglycerides at C2","Starch","Peptide bonds"],0,"It releases free cholesterol and fatty acid; also acts on some vitamin esters."],
+["Triglycerides are resynthesised in the enterocyte mainly by:",["The monoacylglycerol pathway (MGAT/DGAT)","Glycerol-3-phosphate pathway only","Lipoprotein lipase","Pancreatic lipase"],0,"2-MAG + fatty acyl-CoA → DAG → TAG."],
+["Cholesterol is esterified in enterocytes by:",["ACAT","LCAT","LPL","Lipase"],0,"Cholesteryl esters are packed into chylomicrons."],
+["The main structural apolipoprotein of chylomicrons made in the intestine is:",["ApoB-48","ApoB-100","ApoA-I","ApoE only"],0,"ApoB-48 is produced from the ApoB mRNA by RNA editing."],
+["Chylomicron remnants are taken up by the liver via:",["ApoE","ApoC-II","ApoA-I","ApoB-48 only"],0,"ApoC-II is the LPL activator."],
+["Essential fatty acids are:",["Linoleic acid and α-linolenic acid","Palmitic and stearic acid","Oleic acid and palmitoleic acid","Arachidonic and oleic acid only"],0,"Humans lack Δ12 and Δ15 desaturases."],
+["Procolipase is activated by:",["Trypsin","Pepsin","Enteropeptidase directly","Bile salts"],0,"Colipase anchors pancreatic lipase to the lipid–water interface."],
+["Trypsin cleaves peptide bonds on the carboxyl side of:",["Lysine and arginine","Phenylalanine and tyrosine","Alanine and glycine","Proline only"],0,"Chymotrypsin prefers aromatic residues."],
+["Carboxypeptidases are:",["Exopeptidases removing C-terminal amino acids","Endopeptidases","Aminopeptidases","Zymogen activators"],0,"A prefers hydrophobic/aromatic residues; B prefers basic."],
+["Hartnup disease causes pellagra-like symptoms because of impaired absorption of:",["Tryptophan","Cystine","Lysine","Glycine"],0,"Tryptophan is the precursor of niacin."],
+["Enteropeptidase deficiency leads to:",["Failure to thrive and hypoproteinaemia","Lactose intolerance","Hyperammonaemia","Kernicterus"],0,"Trypsinogen cannot be activated, so other zymogens remain inactive."],
+["Pepsinogen is activated by:",["HCl and pepsin (autocatalysis)","Enteropeptidase","Trypsin","Bile salts"],0,"Chief cells secrete pepsinogen; acid unfolds it and triggers cleavage."]
+]);
+D["Wk 5 Fat-sol. Vit"]=D["Wk 5 Fat-sol. Vit"].concat([
+["β-Carotene is:",["A provitamin A converted to retinal","A form of vitamin E","A vitamin D precursor","A coagulation factor"],0,"Plant carotenoids are cleaved to retinal."],
+["Rhodopsin consists of:",["Opsin and 11-cis-retinal","Opsin and all-trans-retinoic acid","Transducin and retinol","Opsin and calcitriol"],0,"Light isomerises 11-cis to all-trans-retinal."],
+["Bitot spots are seen in deficiency of vitamin:",["A","D","E","K"],0,"Foamy keratinised patches on the conjunctiva (xerophthalmia)."],
+["Vitamin A is stored mainly in:",["Hepatic stellate cells","Adipocytes of the skin","Skeletal muscle","Kidney tubules"],0,"Stored as retinyl esters."],
+["Chronic vitamin A toxicity may cause:",["Raised intracranial pressure and hepatotoxicity","Rickets","Haemolysis","Prolonged PT"],0,"Headache, vomiting, bone pain, dry skin and hair loss may also occur."],
+["Vitamin D₃ is made in skin from:",["7-Dehydrocholesterol by UVB","Squalene","Bile acids","Retinol"],0,"Previtamin D₃ isomerises to cholecalciferol."],
+["The best clinical measure of vitamin D status is:",["Serum 25(OH)D","Serum 1,25(OH)₂D","Serum 24,25(OH)₂D","Urinary calcium"],0,"1,25(OH)₂D may be normal or high in deficiency because of secondary hyperparathyroidism."],
+["Calcitriol increases intestinal calcium absorption by raising expression of:",["TRPV6 and calbindin","SGLT1","GLUT5","PEPT1"],0,"It acts through VDR–RXR."],
+["Calcitriol negatively regulates:",["PTH gene expression","FGF23 receptor","Osteoblast number","Lipase"],0,"Negative feedback on the parathyroid."],
+["Osteomalacia in adults is characterised by:",["Defective mineralisation of newly formed bone matrix","Reduced bone matrix","Increased bone density","Normal alkaline phosphatase"],0,"Bone pain, proximal muscle weakness and fracture risk."],
+["In chronic kidney disease, vitamin D deficiency occurs because of:",["Reduced renal 1α-hydroxylase activity","Reduced skin synthesis","Reduced intestinal absorption of fat","Excess FGF23 deficiency"],0,"Calcitriol falls, leading to hypocalcaemia and secondary hyperparathyroidism."],
+["Phenytoin and carbamazepine can cause vitamin D deficiency by:",["Inducing hepatic catabolism of vitamin D","Blocking skin synthesis","Binding calcium","Inhibiting PTH"],0,"Enzyme induction increases breakdown of vitamin D metabolites."],
+["Vitamin E acts as:",["A lipid-soluble chain-breaking antioxidant","A cofactor for carboxylase","A visual pigment","A calcium transporter"],0,"It donates H to lipid peroxyl radicals."],
+["Hepatic α-tocopherol transfer protein (α-TTP):",["Incorporates α-tocopherol into lipoproteins","Transports retinol","Carboxylates glutamate","Hydroxylates vitamin D"],0,"Deficiency causes ataxia with vitamin E deficiency."],
+["Vitamin E deficiency is typically seen in:",["Abetalipoproteinaemia and cystic fibrosis","Scurvy","Pellagra","Beriberi"],0,"Fat malabsorption states."],
+["Vitamin K₂ (menaquinones) are:",["Produced by intestinal bacteria","Found only in meat","Synthetic","Not biologically active"],0,"Vitamin K₁ (phylloquinone) is from green plants."],
+["The cofactor form of vitamin K for γ-glutamyl carboxylase is:",["Hydroquinone","Epoxide","Quinone only","Menadione"],0,"It is oxidised to epoxide, recycled by VKORC1."],
+["Prolonged broad-spectrum antibiotics may prolong PT by:",["Reducing gut bacterial vitamin K production","Inhibiting factor VIII","Blocking platelets","Depleting calcium"],0,"Effect is greatest when dietary intake is poor."],
+["Menadione (synthetic K₃) in infants can cause:",["Haemolysis and hyperbilirubinaemia","Rickets","Night blindness","Neuropathy"],0,"Natural K₁ and K₂ have low toxicity."],
+["In steatorrhoea, the vitamins at risk of deficiency are:",["A, D, E and K","B1, B2, B3","C and folate","B12 only"],0,"They are absorbed with dietary fat in micelles."]
+]);
+D["Wk 6 Water-sol. Vit"]=D["Wk 6 Water-sol. Vit"].concat([
+["Thiamine status is assessed by:",["Erythrocyte transketolase activity","Serum ALT","Urinary orotate","Plasma prothrombin time"],0,"TPP-dependent enzyme; activity increases after adding TPP in deficiency."],
+["Wet beriberi mainly affects the:",["Cardiovascular system","Skin","Bone","Eye"],0,"High-output heart failure and oedema; dry beriberi is neurological."],
+["Confabulation and amnesia after untreated Wernicke encephalopathy suggest:",["Korsakoff syndrome","Pellagra","Subacute combined degeneration","Scurvy"],0,"Chronic thiamine-related neuropsychiatric syndrome."],
+["Glutathione reductase requires which coenzyme?",["FAD","TPP","PLP","Biotin"],0,"It regenerates reduced glutathione; deficiency of riboflavin affects this reaction."],
+["About how many mg of dietary tryptophan provide 1 mg niacin equivalent?",["60","6","600","0.6"],0,"The conversion also needs B2 and B6."],
+["Niacin-induced flushing is mediated by:",["Prostaglandins","Histamine only","Serotonin","Insulin"],0,"Aspirin may reduce it."],
+["Pantothenic acid is a component of:",["CoA and acyl carrier protein","FAD","NADP⁺","TPP"],0,"Pantothenic means found everywhere; deficiency is rare."],
+["Alanine aminotransferase (ALT) requires which coenzyme?",["PLP","TPP","Biotin","FMN"],0,"PLP is required for all aminotransferases."],
+["Excess pyridoxine supplementation causes:",["Sensory neuropathy","Haemolysis","Hypercalcaemia","Scurvy"],0,"Tingling, numbness and ataxia."],
+["Which enzyme is biotin-dependent?",["Acetyl-CoA carboxylase","Transketolase","ALA synthase","Methionine synthase"],0,"Also pyruvate carboxylase, propionyl-CoA carboxylase and 3-methylcrotonyl-CoA carboxylase."],
+["Biotinidase deficiency causes:",["Seizures, hypotonia, rash and alopecia","Rickets","Night blindness","Neural tube defects"],0,"Biotin cannot be recycled from biocytin; treated with biotin."],
+["Folate-derived N¹⁰-formyl-THF contributes which atoms to the purine ring?",["C2 and C8","N1 and N3","C4 and C5","C6 only"],0,"N⁵,N¹⁰-methylene-THF supplies the methyl group for dTMP."],
+["Folate is absorbed mainly in the:",["Proximal jejunum","Terminal ileum","Stomach","Colon"],0,"B12 is absorbed in the terminal ileum."],
+["Hypersegmented neutrophils are characteristic of:",["Megaloblastic anaemia","Iron deficiency","Scurvy","Pellagra"],0,"Both folate and B12 deficiency."],
+["Methylmalonyl-CoA mutase requires:",["Adenosylcobalamin","Methylcobalamin","Biotin","PLP"],0,"It forms succinyl-CoA; raised methylmalonic acid indicates B12 deficiency."],
+["Pernicious anaemia is associated with antibodies against:",["Intrinsic factor and parietal cells","Thyroglobulin","Gliadin","Acetylcholine receptors"],0,"Causes autoimmune gastritis and B12 malabsorption."],
+["Strict vegans risk deficiency of:",["Vitamin B12","Vitamin C","Folate","Niacin"],0,"B12 occurs naturally almost only in animal foods; liver stores last years."],
+["Vitamin C is a cofactor for:",["Dopamine β-hydroxylase","Pyruvate dehydrogenase","Thymidylate synthase","ALA synthase"],0,"Also prolyl and lysyl hydroxylases and carnitine synthesis."],
+["Humans require vitamin C because they lack:",["L-Gulonolactone oxidase","Uricase","Lactase","Xanthine oxidase"],0,"Most mammals synthesise ascorbate."],
+["High-dose vitamin C increases the risk of:",["Calcium oxalate kidney stones","Rickets","Night blindness","Megaloblastic anaemia"],0,"Ascorbate is metabolised to oxalate."]
+]);
+D["Wk 2 Pyrimidines"].push(["How many ATP molecules does CPS II use to make one carbamoyl phosphate?",["2","1","3","4"],0,"Glutamine + HCO₃⁻ + 2 ATP → carbamoyl phosphate + glutamate + 2 ADP + Pi."]);
+var cur,sc,tot,ans,nav=document.getElementById("nav");
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function load(k){cur=k;sc=0;ans=0;var L;
+ if(k==="Mixed"){var all=[];for(var w in D)all=all.concat(D[w]);L=sh(all).slice(0,30)}else L=D[k];
+ tot=L.length;document.getElementById("t").textContent=k+" · "+tot+" questions";document.getElementById("f").style.display="none";
+ var c=document.getElementById("qs");c.innerHTML="";
+ L.forEach(function(q,qi){var d=document.createElement("div");d.className="q";var p=document.createElement("p");p.textContent=(qi+1)+". "+q[0];d.appendChild(p);
+  var e=document.createElement("div");e.className="e";e.textContent=q[3];
+  var idx=sh([0,1,2,3]),bs=[];
+  idx.forEach(function(oi){var b=document.createElement("button");b.className="o";b.textContent=q[1][oi];bs.push([b,oi]);
+   b.onclick=function(){bs.forEach(function(x){x[0].disabled=true;if(x[1]===q[2])x[0].classList.add("ok")});
+    if(oi===q[2])sc++;else b.classList.add("bad");e.style.display="block";ans++;upd()};d.appendChild(b)});
+  d.appendChild(e);c.appendChild(d)});
+ for(var i=0;i<nav.children.length;i++)nav.children[i].className=nav.children[i].dataset.k===k?"on":"";
+ upd()}
+function upd(){document.getElementById("s").textContent=sc;document.getElementById("n").textContent=tot;
+ if(ans===tot){var f=document.getElementById("f");f.style.display="block";f.textContent="Finished: "+sc+" / "+tot+" ("+Math.round(100*sc/tot)+"%)"}}
+Object.keys(D).concat(["Mixed"]).forEach(function(k){var b=document.createElement("button");b.textContent=k==="Mixed"?"Mixed (30)":k;b.onclick=function(){load(k)};b.dataset.k=k;nav.appendChild(b)});
+nav.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){})});
+document.getElementById("r").onclick=function(){load(cur);window.scrollTo(0,0)};
+load("Wk 1 Purines");
+</script></body></html>
