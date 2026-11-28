@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property of Jonathan D’Costa – Physiology Quiz – Weeks 1–7</title>
+<style>
+:root{--k:#020202;--bg:#F3E8EE;--c:#8DDBE0;--g:#345830;--l:#BDC667}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--k);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px}
+h1{font-size:22px;margin:0 0 4px}small,.m{color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--k);background:#fff;color:var(--k);border-radius:8px;padding:10px 14px;text-align:left}
+button:hover:not(:disabled){background:var(--c)}
+.pri{background:var(--g);color:#fff;border-color:var(--g)}.pri:hover{background:var(--k)!important}
+.seg button{margin-right:6px}.seg .on{background:var(--k);color:var(--bg)}
+.bar{height:4px;background:#fff;border-radius:2px;margin:12px 0}.bar i{display:block;height:100%;background:var(--g);border-radius:2px}
+.q{font-size:18px;margin:14px 0}.o{display:block;width:100%;margin:8px 0}
+.ok{background:var(--l)!important}.no{background:#e9b3b3!important}
+.ex{background:#fff;border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:4px}
+.tag{font-size:12px;background:var(--c);padding:2px 8px;border-radius:10px}
+</style></head><body>
+<a href="../index.html" id="back-to-library" style="position:fixed;top:10px;left:10px;z-index:99999;background:rgba(15,10,10,.92);color:#f1faee;border:1px solid #556f44;padding:7px 14px;border-radius:99px;font:500 14px/1.2 system-ui,sans-serif;text-decoration:none">&larr; Library</a>
+<main id="app"></main>
+<script>
+// q(correct answer, [wrong answers], question, explanation) — options are shuffled at runtime.
+// To add questions: push more q(...) into the g (general) or c (clinical) arrays below.
+const q=(q,a,w,e)=>({q,o:[a,...w],e});
+const D=[
+{t:"GI Motility",
+g:[q("Which cells generate GI slow waves?","Interstitial cells of Cajal",["Myenteric motor neurons","Enterochromaffin cells","Smooth-muscle spike channels"],"ICC are the pacemakers. Slow waves set the maximum contraction rate but spikes trigger contraction."),
+q("Receptive relaxation of the stomach is mediated by:","Vagovagal reflex with VIP/NO",["Gastrin acting on fundus","Sympathetic β-receptors","Motilin from the duodenum"],"Inhibitory enteric neurons (VIP/NO) relax the proximal stomach with little pressure rise."),
+q("Slow-wave frequency in the duodenum is about:","12/min",["3/min","6/min","20/min"],"Stomach ≈3/min, duodenum ≈12/min, ileum ≈8–9/min."),
+q("In the peristaltic reflex, the stimulated segment shows:","Contraction orally, relaxation anally",["Contraction anally, relaxation orally","Contraction on both sides","Relaxation on both sides"],"This polarity moves the bolus anally: the law of the gut."),
+q("Villus tips are prone to ischaemia mainly because:","O₂ shunts from arteriole to venule at the villus base",["Lacteals compete for O₂","Villi lack capillaries","Sympathetic tone is absent there"],"Countercurrent O₂ exchange leaves little O₂ for the tip.")],
+c:[q("Absent relaxation of the lower oesophageal sphincter with aperistalsis reflects loss of which neurons?","Inhibitory NO/VIP neurons",["Cholinergic excitatory neurons","Sympathetic noradrenergic fibres","Sensory 5-HT neurons"],"Achalasia: myenteric inhibitory neurons degenerate."),
+q("A neonate has delayed meconium and a narrow distal colon with proximal dilatation. Cause?","Absent myenteric plexus in the distal segment",["Excess VIP release","Failed ICC slow waves in stomach","Sympathetic denervation"],"Hirschsprung disease: aganglionic segment stays tonically contracted."),
+q("Atropine causes dry mouth by blocking:","Muscarinic receptors on salivary acini",["Nicotinic ganglion receptors only","β-adrenergic receptors","VIP receptors"],"Parasympathetic ACh drives the watery saliva.")]},
+{t:"GI Secretions",
+g:[q("Final saliva is hypotonic because ducts:","Absorb Na⁺/Cl⁻ but are water-impermeable",["Secrete water","Secrete Na⁺ and Cl⁻","Absorb K⁺ and water"],"Ductal Na⁺ reabsorption without water leaves dilute saliva with high K⁺ and HCO₃⁻."),
+q("Intrinsic factor is made by ___ and acts in the ___.","Parietal cells; terminal ileum",["Chief cells; duodenum","Parietal cells; jejunum","G cells; stomach"],"IF–B12 complex is absorbed in the terminal ileum."),
+q("Trypsinogen is activated by:","Enteropeptidase",["Pepsin","HCl","Secretin"],"Trypsin then activates other zymogens and more trypsinogen."),
+q("Pancreatic bicarbonate secretion is chiefly stimulated by:","Secretin from acidic chyme",["CCK from fat","Gastrin","Somatostatin"],"S cells respond to duodenal acid; CCK drives enzyme secretion."),
+q("Which cell secretes histamine in the stomach?","ECL cell",["Parietal cell","G cell","D cell"],"Histamine acts on parietal H2 receptors via cAMP.")],
+c:[q("Autoimmune gastritis causes which lab pattern?","Achlorhydria, high gastrin, low B12",["Low gastrin, high acid","High acid, high B12","Low gastrin, low B12"],"Loss of acid removes feedback on G cells, so gastrin rises."),
+q("A patient has refractory ulcers, diarrhoea and very high gastrin. Mechanism?","Gastrin-secreting tumour driving parietal-cell acid",["Excess secretin","H. pylori mucus loss only","CCK deficiency"],"Zollinger–Ellison syndrome."),
+q("Omeprazole acts by inhibiting:","H⁺/K⁺ ATPase",["H2 receptor","Carbonic anhydrase","Cl⁻ channel"],"It blocks the final common step of acid secretion.")]},
+{t:"Digestion, Absorption & Liver",
+g:[q("Which pair is absorbed apically via SGLT1?","Glucose and galactose",["Fructose and glucose","Fructose and galactose","Glucose and mannose"],"Fructose uses GLUT5; all exit via GLUT2."),
+q("Colipase is needed to:","Anchor pancreatic lipase at the lipid–water interface",["Activate trypsinogen","Form micelles","Re-esterify fats"],"Bile salts would otherwise displace lipase."),
+q("Medium-chain fatty acids mainly travel via:","Portal blood",["Chylomicrons in lacteals","VLDL","Thoracic duct"],"They bypass chylomicron packaging."),
+q("Most hepatic blood flow comes from:","Portal vein",["Hepatic artery","Hepatic vein","Splenic artery only"],"Portal ≈75–80% of flow but carries less O₂ than arterial."),
+q("Bacteria convert conjugated bilirubin into:","Urobilinogen",["Biliverdin","Unconjugated bilirubin–albumin","Heme"],"Urobilinogen becomes stercobilin in faeces and urobilin in urine.")],
+c:[q("Osmotic diarrhoea after milk, with acidic stool, suggests deficiency of:","Brush-border lactase",["Pancreatic amylase","Enteropeptidase","Colipase"],"Unabsorbed lactose holds water and is fermented."),
+q("After ileal resection, expected findings include:","B12 deficiency and steatorrhoea",["Iron overload","Fructose intolerance","Hypergastrinaemia"],"B12 and bile salts are absorbed in the terminal ileum."),
+q("Pale stools, dark urine, itching: bilirubin in urine is mostly:","Conjugated",["Unconjugated","Urobilinogen only","Stercobilin"],"Biliary obstruction raises conjugated bilirubin, which is water-soluble.")]},
+{t:"Renal: Filtration & Blood Flow",
+g:[q("If Bowman's pressure rises to 28 mmHg (PGC 60, πGC 32), NFP is:","0 mmHg",["10 mmHg","−8 mmHg","4 mmHg"],"60 − 28 − 32 = 0, so filtration stops."),
+q("Moderate efferent constriction causes:","↑ GFR, ↓ RBF",["↓ GFR, ↓ RBF","↑ GFR, ↑ RBF","↓ GFR, ↑ RBF"],"Glomerular pressure rises while flow falls."),
+q("High NaCl at the macula densa leads to:","Adenosine-mediated afferent constriction",["Afferent dilation","Efferent dilation","Increased renin"],"Tubuloglomerular feedback lowers GFR."),
+q("GFR 120 and RPF 600 ml/min give a filtration fraction of:","20%",["5%","50%","12%"],"120/600 = 0.20."),
+q("Micturition reflex integration occurs at:","S2–S4",["L1–L2","T10–T12","C5–C7"],"Pelvic parasympathetic outflow contracts the detrusor.")],
+c:[q("Why can NSAIDs plus ACE inhibitors precipitate AKI in hypovolaemia?","Loss of afferent dilation and efferent constriction",["Excess ANP","Over-activation of TGF","Increased Kf"],"Prostaglandins dilate afferent; Ang II constricts efferent."),
+q("ACE inhibitor in bilateral renal artery stenosis causes:","Sharp fall in GFR",["Rise in GFR","No change","Increased filtration fraction"],"Efferent constriction was maintaining GFR."),
+q("After spinal cord injury above the sacral cord (post-shock), the bladder is:","Reflex-emptying without voluntary control",["Atonic and overflowing","Permanently flaccid","Normal"],"Automatic bladder.")]},
+{t:"Renal Tubular Function",
+g:[q("The loop diuretic target is:","NKCC2",["NCC","ENaC","NHE3"],"Thick ascending limb."),
+q("Creatinine clearance slightly overestimates GFR because it is:","Slightly secreted",["Slightly reabsorbed","Metabolised","Protein bound"],"Inulin is the ideal marker."),
+q("PAH clearance approximates:","Effective renal plasma flow",["GFR","Filtration fraction","Medullary flow"],"Filtered and strongly secreted, nearly fully extracted."),
+q("Glucose splay is explained by:","Nephron heterogeneity and carrier saturation",["Passive diffusion","Aldosterone","ADH action"],"Excretion starts before the average Tm is reached."),
+q("ADH raises water permeability by:","cAMP-dependent AQP2 insertion",["Opening ENaC","Raising GFR","Blocking NKCC2"],"V2 receptor, Gs, PKA.")],
+c:[q("Furosemide commonly causes:","Hypercalciuria and hypomagnesaemia",["Hypocalciuria","Hyperkalaemia","Hypernatraemia"],"Loss of lumen-positive potential reduces Ca/Mg reabsorption."),
+q("Glycosuria with normal-range blood glucose may reflect:","SGLT2 inhibition",["Insulin excess","ADH deficiency","Low GFR"],"Reduced proximal glucose reabsorption."),
+q("Thiazides lower urinary calcium by blocking:","NCC",["NKCC2","ENaC","AQP2"],"Distal Ca²⁺ reabsorption increases.")]},
+{t:"Urine Concentration & Fluid",
+g:[q("Obligatory urine volume with 900 mOsm/day solute and 600 mOsm/L max is:","1.5 L",["0.5 L","0.67 L","2.4 L"],"900/600 = 1.5 L."),
+q("The thick ascending limb is the diluting segment because it is:","Water-impermeable while pumping NaCl out",["Water-permeable","Urea-permeable","ADH-sensitive"],"Fluid becomes hypotonic."),
+q("The vasa recta function as:","Countercurrent exchangers",["Multipliers","Osmoreceptors","Urea secretors"],"They preserve the gradient."),
+q("Which also raises inner medullary urea permeability?","ADH",["Aldosterone","ANP","PTH"],"Via UT-A1/A3."),
+q("Alcohol produces diuresis by:","Suppressing ADH release",["Blocking NKCC2","Raising GFR","Stimulating ANP"],"Collecting duct water permeability falls.")],
+c:[q("Dilute urine persists after desmopressin. Diagnosis?","Nephrogenic DI",["Central DI","SIADH","Primary polydipsia"],"Kidneys do not respond to ADH."),
+q("Hyponatraemia, euvolaemia, urine osmolality 500: diagnosis?","SIADH",["Central DI","Cirrhosis only","Adrenal crisis"],"Inappropriate ADH."),
+q("Why do loop diuretics impair urine concentration?","They abolish the medullary gradient",["Block AQP2","Block V2","Raise urea"],"NKCC2 drives the multiplier.")]},
+{t:"Electrolyte & Volume Regulation",
+g:[q("K⁺ secretion in principal cells depends on:","Na⁺/K⁺ ATPase, ROMK and lumen-negativity",["NKCC2","NHE3","SGLT2"],"Aldosterone upregulates these."),
+q("Acute acidosis tends to:","Reduce K⁺ secretion",["Increase K⁺ secretion","Move K⁺ into cells","Not affect K⁺"],"Hyperkalaemia results."),
+q("The main magnesium reabsorption site is:","Thick ascending limb",["PCT","DCT","Collecting duct"],"≈65–70%."),
+q("PTH acts on phosphate by:","Decreasing proximal reabsorption",["Increasing it","Increasing intestinal uptake","Having no effect"],"Phosphaturia."),
+q("ANP does what to renin and aldosterone?","Suppresses both",["Stimulates both","Stimulates renin only","No effect"],"Promotes natriuresis.")],
+c:[q("Peaked T waves in hyperkalaemia: fastest way to shift K⁺ into cells?","Insulin with glucose",["Furosemide","Dietary restriction","Calcium channel blocker"],"Calcium gluconate protects the heart."),
+q("CKD leads to high phosphate, low calcitriol and:","Secondary hyperparathyroidism",["Hypercalcaemia","Low PTH","High FGF23 suppressed"],"Hypocalcaemia drives PTH."),
+q("Why does cirrhotic ascites cause renal Na⁺ retention?","Low effective circulating volume activates RAAS",["Excess ANP","Raised oncotic pressure","Low renin"],"Fluid sequestration triggers retention.")]}
+];
+D[0].g.push(
+q("Norepinephrine on GI smooth muscle:","Decreases excitability",["Increases slow-wave rate","Raises spike frequency","Relaxes sphincters"],"Sympathetic input inhibits motility and contracts sphincters."),
+q("Which plexus controls local secretion and blood flow?","Submucosal (Meissner)",["Myenteric (Auerbach)","Subserosal","Pelvic"],"Myenteric mainly drives motility."),
+q("The first involuntary swallowing stage is:","Pharyngeal",["Oral","Oesophageal","Gastric"],"Triggered by receptors at the pharyngeal opening."),
+q("Retropulsion in the stomach occurs when:","Antral wave meets a partly closed pylorus",["Fundus relaxes","LES opens","Duodenum contracts first"],"Most chyme is squirted back, grinding food."),
+q("The gastroileal reflex:","Promotes ileal emptying after gastric activity",["Inhibits ileal emptying","Relaxes the fundus","Closes the pylorus"],"Colonoileal does the opposite."),
+q("Colonic mass movements are triggered by:","Gastrocolic and duodenocolic reflexes",["Haustral mixing alone","Colonoileal reflex","Secretin"],"They occur a few times daily.")
+);
+D[0].c.push(
+q("Ileus after abdominal surgery is largely due to:","Sympathetic inhibitory reflexes",["Excess vagal tone","Hypergastrinaemia","Lacteal obstruction"],"Peritoneal irritation triggers intestinointestinal inhibition."),
+q("Pudendal nerve injury impairs:","Voluntary external anal sphincter control",["Internal sphincter tone","Rectal sensation only","Gastrocolic reflex"],"External sphincter is skeletal muscle."),
+q("Diabetic gastroparesis reflects damage to:","Vagal innervation",["Pelvic nerves","ICC of colon","Sympathetic chain"],"Gastric emptying slows."),
+q("In low-flow mesenteric ischaemia, which injury occurs first?","Villus-tip necrosis",["Crypt necrosis","Serosal haemorrhage","Liver infarction"],"Countercurrent O₂ shunting.")
+);
+D[1].g.push(
+q("The parotid secretes:","Almost purely serous fluid with ptyalin",["Mainly mucus","Equal serous/mucous","Only mucin"],"Sublingual is mainly mucous."),
+q("Approximate share of meal-related gastric secretion from the gastric phase:","60%",["30%","10%","90%"],"Cephalic ≈30%, intestinal ≈10%."),
+q("Pepsinogen release from chief cells is stimulated by:","ACh and acid",["Secretin","VIP","Somatostatin"],"Acid then converts it to pepsin."),
+q("CCK on the biliary system:","Contracts gallbladder, relaxes sphincter of Oddi",["Contracts both","Relaxes gallbladder","Stimulates bile salt synthesis"],"Fat triggers release."),
+q("Brunner's glands secrete:","Alkaline mucus in the proximal duodenum",["HCl","Pepsinogen","Lipase"],"Stimulated by vagus and secretin."),
+q("Pancreatic trypsin inhibitor protects against:","Premature trypsin activity in the gland",["Acid reflux","Bile reflux","Lipase activation"],"Prevents autodigestion.")
+);
+D[1].c.push(
+q("Venous blood leaving the stomach after a meal has raised pH ('alkaline tide') because:","HCO₃⁻ is pumped into blood during H⁺ secretion",["Gastrin alkalinises plasma","Mucus is absorbed","CO₂ is retained"],"Cl⁻/HCO₃⁻ exchange on the basolateral side."),
+q("Chronic pancreatitis first causes clinically evident:","Steatorrhoea from lipase deficiency",["Hyperglycaemia","B12 deficiency","Constipation"],"Lipase reserve is lost before amylase effects show."),
+q("A stone in the common bile duct produces:","Pale fatty stools",["Dark stools","Low bilirubin in plasma","Hypergastrinaemia"],"No bile salts reach the gut."),
+q("Cimetidine reduces but does not abolish acid because:","ACh and gastrin still act on parietal cells",["Gastrin is blocked too","It inhibits H⁺/K⁺ ATPase","Mucus buffers it"],"H2 blockade removes only histamine's input.")
+);
+D[2].g.push(
+q("Salivary amylase stops working in the stomach because:","Acid denatures it",["Bile inactivates it","Pepsin consumes it","It lacks substrate"],"Optimal pH is near neutral."),
+q("PepT1 transports di/tripeptides coupled to:","H⁺",["Na⁺","K⁺","Cl⁻"],"Not Na⁺-dependent."),
+q("Carboxypeptidase is a(n):","Exopeptidase",["Endopeptidase","Zymogen only in stomach","Lipase"],"Pepsin and trypsin are endopeptidases."),
+q("Kupffer cells are:","Hepatic macrophages",["Stellate fat-storing cells","Cholangiocytes","Pit cells only"],"They clear bacteria from portal blood."),
+q("Which is NOT a gluconeogenic substrate?","Fatty acids",["Lactate","Glycerol","Alanine"],"Fatty acids cannot make net glucose in humans."),
+q("Cholesterol esterase yields:","Free cholesterol and fatty acid",["Monoglyceride","Lysolecithin","Bile acid"],"Needed for micelle absorption.")
+);
+D[2].c.push(
+q("Abetalipoproteinaemia causes fat malabsorption because:","Chylomicrons cannot be assembled",["Lipase is missing","Bile salts are lost","Micelles fail"],"Lipid accumulates in enterocytes."),
+q("Cirrhosis with oedema and prolonged PT reflects loss of:","Hepatic albumin and clotting-factor synthesis",["Kupffer cells","Bilirubin conjugation only","Amylase"],"Both are made in the liver."),
+q("Hepatic failure raises ammonia because the liver cannot:","Make urea",["Make bile","Store glycogen","Conjugate bilirubin"],"Hyperammonaemia contributes to encephalopathy."),
+q("Neonatal unconjugated hyperbilirubinaemia is dangerous because it:","Can cross the blood–brain barrier",["Is excreted in urine","Is water-soluble","Is conjugated"],"Kernicterus.")
+);
+D[3].g.push(
+q("Which lowers Kf?","Loss of filtering surface area",["Dilated afferent arteriole","Raised PGC","Lower πGC"],"GFR = Kf × NFP."),
+q("Afferent constriction:","Lowers both RBF and GFR",["Raises GFR","Lowers RBF, raises GFR","Raises RBF only"],"Pressure downstream of the constriction falls."),
+q("Renal blood flow is about ___ of cardiac output.","20–25%",["5%","50%","1%"],"Cortex receives most."),
+q("Renin release via sympathetic nerves uses:","β₁ receptors on JG cells",["α₁ on macula densa","M3 receptors","V2 receptors"],"Also triggered by low perfusion pressure and low NaCl."),
+q("Which structure mainly restricts albumin filtration?","Negatively charged basement membrane and slit diaphragm",["Fenestrae","Bowman's capsule","Mesangium"],"Charge barrier."),
+q("Myogenic autoregulation acts mainly on:","Afferent arteriole",["Efferent arteriole","Vasa recta","Interlobar vein"],"Stretch causes contraction.")
+);
+D[3].c.push(
+q("A ureteric stone lowers GFR by raising:","Bowman's capsule hydrostatic pressure",["πGC","Kf","PGC"],"Opposes filtration."),
+q("Nephrotic syndrome causes albuminuria through:","Loss of glomerular charge selectivity",["Raised GFR","Tubular secretion","Low Kf"],"Podocyte injury."),
+q("Severe haemorrhage lowers GFR via:","Sympathetic renal vasoconstriction",["Raised ANP","Efferent dilation","Increased πGC"],"Also activates RAAS."),
+q("Hypoproteinaemia tends to ___ GFR because:","Raise; πGC falls",["Lower; πGC rises","Lower; Kf falls","Raise; PBS falls"],"Less opposing oncotic force.")
+);
+D[4].g.push(
+q("Proximal tubule reabsorbs about ___ of filtered Na⁺.","65%",["25%","5%","90%"],"Water follows isosmotically."),
+q("Filtered HCO₃⁻ is mostly reabsorbed in the:","Proximal tubule",["Thick ascending limb","DCT","Collecting duct"],"About 80–90%."),
+q("Aldosterone acts mainly on:","Late distal tubule and cortical collecting duct",["PCT","Thin limbs","Glomerulus"],"Raises ENaC and Na⁺/K⁺ ATPase."),
+q("Glomerulotubular balance means:","Proximal reabsorption scales with GFR",["GFR scales with reabsorption","Afferent tone follows Na⁺","Secretion tracks filtration"],"Fraction reabsorbed stays constant."),
+q("ANP does what to Na⁺ excretion?","Increases it",["Decreases it","No effect","Only affects K⁺"],"Opposes renin and aldosterone."),
+q("Peritubular reabsorption is favoured by:","High oncotic and low hydrostatic pressure",["High hydrostatic","Low oncotic","Low filtration fraction"],"Filtration concentrates plasma proteins.")
+);
+D[4].c.push(
+q("Spironolactone predisposes to:","Hyperkalaemia",["Hypokalaemia","Hypernatraemia","Alkalosis"],"Blocks the mineralocorticoid receptor."),
+q("Acetazolamide causes:","Bicarbonaturia and metabolic acidosis",["Glycosuria","Hyperchloraemic alkalosis","Hypercalciuria"],"Inhibits carbonic anhydrase."),
+q("Glycosuria, aminoaciduria and phosphaturia together suggest:","Generalised proximal tubular dysfunction",["Loop dysfunction","Diabetes insipidus","Gitelman syndrome"],"Fanconi syndrome."),
+q("ENaC gain-of-function (Liddle) gives:","Hypertension with hypokalaemia",["Hypotension with hyperkalaemia","Hyponatraemia","Hypercalcaemia"],"Excess Na⁺ uptake drives K⁺ secretion.")
+);
+D[5].g.push(
+q("Maximum human urine osmolarity is about:","1200–1400 mOsm/L",["600","300","3000"],"Limits solute-free water conservation."),
+q("Osmoreceptors respond to hyperosmolarity by:","Shrinking",["Swelling","Hyperpolarising","Releasing renin"],"Triggers ADH and thirst."),
+q("Which limb is highly water-permeable?","Thin descending",["Thin ascending","Thick ascending","DCT"],"Water exits into the hypertonic medulla."),
+q("ADH is synthesised in the:","Supraoptic and paraventricular nuclei",["Posterior pituitary cells","Adrenal cortex","Pineal"],"Stored and released from the posterior pituitary."),
+q("Severe hypovolaemia affects ADH by:","Overriding osmotic inhibition",["Suppressing it","Having no effect","Lowering thirst"],"Volume signals can dominate."),
+q("Angiotensin II on thirst:","Stimulates it",["Inhibits it","None","Only affects Na⁺ appetite"],"Acts at circumventricular organs.")
+);
+D[5].c.push(
+q("Polyuria that corrects with desmopressin indicates:","Central DI",["Nephrogenic DI","Primary polydipsia only","SIADH"],"Kidney still responds to ADH."),
+q("Psychogenic polydipsia has ADH that is:","Appropriately suppressed",["Elevated","Fixed","Absent permanently"],"Dilute urine from water excess."),
+q("Lithium commonly causes:","Nephrogenic DI",["SIADH","Central DI","Hypercalcaemia only"],"Impairs AQP2 response."),
+q("Vomiting with Na⁺ loss can still cause hyponatraemia because:","Volume depletion drives ADH release",["ADH is suppressed","Thirst is absent","ANP rises"],"Water retained exceeds Na⁺.")
+);
+D[6].g.push(
+q("Percent of body K⁺ in intracellular fluid:","98%",["50%","75%","2%"],"Small ECF changes matter hugely."),
+q("Proximal tubule reabsorbs about ___ of filtered K⁺.","65%",["10%","90%","0%"],"Fine control is distal."),
+q("TRPV5 mediates:","Apical Ca²⁺ entry in DCT",["Mg²⁺ entry","K⁺ secretion","Water entry"],"TRPM6 handles Mg²⁺."),
+q("Proximal tubule reabsorbs about ___ of filtered Ca²⁺.","65%",["25%","5%","90%"],"Mostly paracellular."),
+q("FGF23 does what to renal phosphate?","Increases excretion",["Decreases excretion","Raises calcitriol","None"],"It also suppresses calcitriol."),
+q("Which shifts K⁺ into cells?","Insulin and β₂ stimulation",["Acidosis","Cell lysis","Hyperosmolarity alone"],"Used therapeutically.")
+);
+D[6].c.push(
+q("ACE inhibitor plus spironolactone risks:","Hyperkalaemia",["Hypokalaemia","Hypercalcaemia","Hypomagnesaemia"],"Both reduce aldosterone effect."),
+q("Perioral tingling and Chvostek sign suggest:","Hypocalcaemia",["Hypercalcaemia","Hyperkalaemia","Hypermagnesaemia"],"Increased neuromuscular excitability."),
+q("Hypokalaemia refractory to potassium often needs correction of:","Magnesium",["Phosphate","Sodium","Calcium"],"Low Mg²⁺ disinhibits ROMK."),
+q("Hypercalcaemia may present with:","Renal stones and weakness",["Tetany","Hyperreflexia","Short QT only with seizures"],"Reduced excitability.")
+);
+D[0].g.push(
+q("The enterogastric reflex:","Inhibits gastric emptying when the duodenum is distended or acidic",["Speeds gastric emptying","Relaxes the fundus","Opens the ileocecal valve"],"Fat, acid, and hyper-osmolarity all trigger it."),
+q("Segmentation primarily serves to:","Mix chyme with the mucosa",["Propel chyme rapidly","Close the ileocecal valve","Trigger defecation"],"Peristalsis does the propulsion."),
+q("The distal colon and rectum receive parasympathetic supply from:","Pelvic nerves (S2–S4)",["Vagus","Splanchnic nerves","Hypogastric nerve"],"Vagus stops near the proximal colon."),
+q("Spike potentials in GI smooth muscle chiefly depend on influx of:","Ca²⁺ (with some Na⁺)",["K⁺ only","Cl⁻","Mg²⁺"],"Calcium binds calmodulin and activates MLCK."),
+q("Secondary oesophageal peristalsis is triggered by:","Oesophageal distension from retained food",["Pharyngeal receptors","Gastric acid","Vagal efferents only"],"It clears material missed by primary peristalsis."),
+q("Haustral contractions mainly:","Mix slowly and aid water absorption",["Cause mass movements","Empty the rectum","Close the LES"],"Mass movements propel.")
+);
+D[0].c.push(
+q("Which reduces lower oesophageal sphincter tone, worsening reflux?","Fatty meal acting via CCK",["Gastrin","Vagal ACh","Motilin"],"Gastrin raises LES tone."),
+q("Strangulated bowel obstruction is dangerous mainly because of:","Raised wall pressure causing ischaemia",["Hypergastrinaemia","Excess secretin","Loss of ICC"],"Distension compresses villus vessels."),
+q("Septic shock with strong sympathetic drive causes gut injury by:","Splanchnic vasoconstriction",["Parasympathetic vasodilation","Raised portal flow","Excess VIP"],"Gut flow is sacrificed to preserve vital organs."),
+q("After a brainstem stroke, aspiration risk reflects impairment of the:","Pharyngeal stage of swallowing",["Oral stage only","Gastric receptive relaxation","Colonic reflexes"],"Larynx elevation and glottis closure fail.")
+);
+D[1].g.push(
+q("CCK is released by ___ cells in response to:","I cells; fatty acids and amino acids",["S cells; acid","G cells; peptides","K cells; glucose"],"Secretin comes from S cells."),
+q("Most bile salts are reabsorbed in the:","Terminal ileum",["Duodenum","Jejunum","Colon"],"Via an active apical transporter."),
+q("Primary bile acids are conjugated with:","Glycine or taurine",["Glucuronate","Sulfate","Cysteine only"],"Increases water solubility."),
+q("Parotid parasympathetic secretomotor fibres travel in the:","Glossopharyngeal nerve",["Facial nerve","Vagus","Trigeminal"],"Submandibular/sublingual use the facial nerve."),
+q("Somatostatin on the stomach:","Inhibits gastrin, histamine and acid",["Stimulates G cells","Stimulates pepsinogen","Raises HCO₃⁻"],"Part of the negative feedback."),
+q("Surface mucous cells protect the epithelium mainly via:","A mucus layer with trapped bicarbonate",["Pepsin","Intrinsic factor","Gastrin"],"Maintains near-neutral pH at the cell surface.")
+);
+D[1].c.push(
+q("Long-term PPI therapy can cause:","Reduced iron and B12 absorption with raised gastrin",["Low gastrin","Increased acid","Increased lipase"],"Acid aids iron and protein-B12 release."),
+q("Acute pancreatitis begins with:","Premature intrapancreatic trypsin activation",["Bile salt deficiency","Secretin excess","Gastrin excess"],"Trypsin then activates other zymogens."),
+q("NSAID ulcers occur largely because they:","Reduce prostaglandin-mediated mucus and bicarbonate",["Increase gastrin","Block H2 receptors","Raise pepsin directly"],"COX inhibition."),
+q("In cystic fibrosis, pancreatic insufficiency arises from:","Ductal CFTR defect causing thick, low-bicarbonate secretions",["Acinar loss from H. pylori","Low secretin receptors only","Absent trypsinogen gene"],"Ducts become plugged.")
+);
+D[2].g.push(
+q("Sucrase yields:","Glucose + fructose",["Glucose + galactose","Two glucose","Fructose + galactose"],"Lactase gives glucose + galactose."),
+q("Dietary iron is absorbed mainly in the:","Duodenum",["Ileum","Colon","Stomach"],"Exits enterocytes through ferroportin."),
+q("Fat-soluble vitamin absorption needs:","Micelles",["SGLT1","PepT1","Intrinsic factor"],"Bile-salt dependent."),
+q("A portal triad contains:","Portal venule, hepatic arteriole, bile duct",["Central vein, artery, lymphatic","Portal vein, vena cava, duct","Sinusoid, Kupffer cell, vein"],"Central vein sits mid-lobule."),
+q("Which factor promotes liver regeneration?","Hepatocyte growth factor",["TGF-β","FGF23","Somatostatin"],"TGF-β terminates regeneration."),
+q("Pancreatic nucleases digest:","RNA and DNA",["Only RNA","Only DNA","Phospholipids"],"Ribonuclease and deoxyribonuclease.")
+);
+D[2].c.push(
+q("Cholestasis with easy bruising reflects malabsorption of:","Vitamin K",["Vitamin C","Folate","Vitamin B12"],"Clotting factors II, VII, IX, X need it."),
+q("Coeliac disease causes malabsorption by:","Reducing absorptive surface via villous atrophy",["Absent lipase","Excess bile","Failed micelles"],"Brush-border enzymes also fall."),
+q("Haemolytic jaundice typically shows:","No urinary bilirubin with raised urobilinogen",["Dark urine with bilirubin","Pale stools","Normal urobilinogen"],"Excess is unconjugated, bound to albumin."),
+q("Undigested fat in stool with normal bile suggests:","Pancreatic lipase deficiency",["Lactase deficiency","Sucrase deficiency","Enteropeptidase excess"],"Fat droplets, no emulsification problem.")
+);
+D[3].g.push(
+q("Long loops of Henle belong mainly to:","Juxtamedullary nephrons",["Cortical nephrons","Collecting ducts","Superficial nephrons"],"Key for concentration."),
+q("Efferent dilation:","Lowers PGC and GFR",["Raises GFR","Raises PGC","Raises Kf"],"Pressure upstream falls."),
+q("Daily glomerular filtrate is about:","180 L",["18 L","60 L","500 L"],"125 ml/min × 1440."),
+q("Detrusor contraction is driven by:","Parasympathetic pelvic nerves",["Hypogastric nerves","Pudendal nerve","Phrenic nerve"],"Pudendal controls the external sphincter."),
+q("Macula densa cells are located in the:","Distal tubule",["Proximal tubule","Loop descending limb","Collecting duct"],"Contact the afferent arteriole."),
+q("At moderate levels, angiotensin II constricts predominantly the:","Efferent arteriole",["Afferent arteriole","Vasa recta","Interlobular vein"],"Helps maintain GFR.")
+);
+D[3].c.push(
+q("Tabes dorsalis causes overflow incontinence by:","Destroying bladder sensory fibres",["Destroying motor fibres only","Raising sympathetic tone","Lesioning pons"],"Atonic bladder."),
+q("Severe hypertension is partly buffered because:","Afferent myogenic constriction limits glomerular transmission",["GFR doubles","Efferent dilates","Kf rises"],"Autoregulation range is not absolute."),
+q("A new ACE inhibitor in heart failure may raise creatinine because:","Efferent tone drops, lowering PGC",["Afferent constricts","Kf increases","ANP falls"],"Often accepted if modest."),
+q("Which hormone constricts renal vessels after injury?","Endothelin",["Bradykinin","Nitric oxide","PGE₂"],"The others dilate.")
+);
+D[4].g.push(
+q("The Na⁺/K⁺ ATPase moves:","3 Na⁺ out, 2 K⁺ in",["2 Na⁺ out, 3 K⁺ in","3 Na⁺ in, 2 K⁺ out","1:1"],"Basolateral."),
+q("SGLT2 is located in the:","Early proximal tubule",["Late PCT only","TAL","Collecting duct"],"Handles most glucose."),
+q("PTH raises Ca²⁺ reabsorption mainly in the:","Distal tubule",["PCT","Thin limb","Medullary collecting duct"],"Also lowers phosphate reabsorption."),
+q("FEx is calculated as:","(Ux × PCr)/(Px × UCr) × 100",["(Ux × V)/Px","(Px × V)/Ux","GFR/RPF"],"Uses creatinine as filtered reference."),
+q("Intercalated cells primarily regulate:","Acid–base balance",["Water reabsorption","Na⁺ reabsorption","Aldosterone secretion"],"Principal cells handle Na⁺/K⁺."),
+q("Tm describes:","Maximum carrier-mediated transport rate",["Maximum GFR","Plasma threshold for ADH","Filtration limit"],"Saturation.")
+);
+D[4].c.push(
+q("Glycosuria begins around plasma glucose of:","~180–200 mg/dL",["80 mg/dL","400 mg/dL","600 mg/dL"],"Renal threshold."),
+q("Probenecid raises penicillin levels by:","Blocking organic-acid secretion",["Blocking filtration","Inducing reabsorption","Binding albumin"],"Competes for the proximal transporter."),
+q("Amiloride is potassium-sparing because it blocks:","ENaC",["ROMK","NKCC2","AQP2"],"Reduces lumen-negativity."),
+q("When creatinine clearance is used in a patient with falling muscle mass, GFR is likely:","Overestimated",["Underestimated","Accurate","Inulin-equivalent"],"Low production lowers serum creatinine.")
+);
+D[5].g.push(
+q("The 'single effect' of the countercurrent multiplier is:","Active NaCl transport in the thick ascending limb",["Water uptake in the descending limb","ADH release","Urea secretion"],"Creates ~200 mOsm gradient per level."),
+q("Normal plasma osmolarity:","~300 mOsm/L",["150","600","1200"],"Tightly controlled."),
+q("Minimum urine osmolarity with ADH absent:","~50 mOsm/L",["300","600","1200"],"Large dilute volumes."),
+q("ADH synthesis in hypothalamus, release from:","Posterior pituitary",["Anterior pituitary","Adrenal medulla","Pineal gland"],"Via axonal transport."),
+q("Urea permeability of the IMCD is increased by:","ADH",["Aldosterone","ANP","Angiotensin II"],"Boosts the medullary gradient."),
+q("Sodium retention alone, without water, changes plasma Na⁺ concentration:","Mainly little, because ADH/thirst follow osmolarity",["By large amounts","By ADH suppression","By aldosterone alone"],"Water balance controls concentration.")
+);
+D[5].c.push(
+q("Hypernatraemia in an unconscious patient is mainly due to:","Water loss without access to water",["Excess Na⁺ intake only","SIADH","Hyperaldosteronism only"],"Thirst cannot be acted on."),
+q("Cirrhosis with hyponatraemia involves:","ADH release driven by low effective volume",["ADH suppression","Excess ANP","Low renin"],"Dilutional."),
+q("Rapid hypotonic IV fluids risk:","Cerebral oedema",["Hyperkalaemia","Hypercalcaemia","Dehydration"],"Water shifts into cells."),
+q("Demeclocycline is used in SIADH because it:","Reduces collecting duct response to ADH",["Blocks ADH synthesis","Raises V2 expression","Stimulates thirst"],"Induces nephrogenic DI.")
+);
+D[6].g.push(
+q("Mg²⁺ reabsorption in the TAL is chiefly:","Paracellular via lumen-positive potential",["Transcellular via TRPM6","Via ENaC","Via SGLT2"],"Loop diuretics reduce it."),
+q("Pressure natriuresis means:","Higher arterial pressure raises Na⁺ excretion",["Lower pressure raises Na⁺ excretion","ADH-driven","Aldosterone-driven"],"Core of long-term BP control."),
+q("Calcitriol chiefly increases:","Intestinal Ca²⁺ and phosphate absorption",["Renal phosphate loss","Bone formation only","Renin release"],"Produced in the proximal tubule."),
+q("With low K⁺ intake, K⁺ is conserved via:","Intercalated cell H⁺/K⁺ ATPase",["ROMK","ENaC","NKCC2"],"Reabsorption in the collecting duct."),
+q("Alkalosis tends to:","Increase K⁺ secretion",["Decrease K⁺ secretion","Raise Ca²⁺ reabsorption only","Raise renin"],"Opposite to acidosis."),
+q("Renal–body fluid feedback links:","Pressure natriuresis to blood volume",["ADH to thirst only","PTH to Ca²⁺","Insulin to K⁺"],"Long-term arterial pressure regulation.")
+);
+D[6].c.push(
+q("Thiazides can cause:","Hypercalcaemia",["Hypocalcaemia","Hyperkalaemia","Hypermagnesaemia"],"Reduced urinary calcium."),
+q("Primary hyperparathyroidism shows:","High Ca²⁺ with low phosphate",["Low Ca²⁺, high phosphate","High both","Low both"],"Phosphaturia from PTH."),
+q("In heart failure, BNP/ANP are:","Elevated but overwhelmed",["Absent","Low","Normal"],"Neurohormonal retention dominates."),
+q("Refeeding syndrome causes:","Hypophosphataemia",["Hyperphosphataemia","Hypercalcaemia","Hyperkalaemia"],"Insulin drives phosphate into cells.")
+);
+D[0].g.push(
+q("Which muscle layer is unique to the stomach?","Inner oblique",["Outer oblique","Third circular","Muscularis mucosae"],"Adds to powerful mixing."),
+q("Deglutition apnoea occurs during the:","Pharyngeal stage",["Oral stage","Oesophageal stage","Gastric stage"],"Respiration is briefly inhibited."),
+q("The internal anal sphincter is:","Smooth muscle, involuntary",["Skeletal, voluntary","Skeletal, involuntary","Smooth, voluntary"],"External is pudendal-controlled skeletal muscle."),
+q("Ileocecal emptying is inhibited by:","Caecal distension",["Gastroileal reflex","Ileal peristalsis","Gastrin"],"Prevents overload of the colon."),
+q("Tonic contraction is particularly important in:","Sphincters and the proximal stomach",["Peristaltic waves","Slow waves","Segmentation"],"Lasts minutes to hours."),
+q("Postprandial gut hyperaemia is promoted by:","Adenosine, CCK, VIP and gastrin",["Norepinephrine","Angiotensin II","Vasopressin"],"Local vasodilators during digestion.")
+);
+D[0].c.push(
+q("A spinal injury above S2 leaves defecation:","Reflexly possible but not voluntary",["Absent entirely","Fully voluntary","Always incontinent"],"Sacral reflex arc is intact."),
+q("Chagas disease causes megacolon by:","Destroying myenteric neurons",["Blocking VIP","Raising sympathetic tone","Destroying ICC of stomach"],"Similar to Hirschsprung physiology."),
+q("Post-meal pain with weight loss suggests:","Fixed mesenteric stenosis unable to raise flow",["Gastroparesis","Peptic ulcer","Lactase deficiency"],"Intestinal angina."),
+q("Opioids cause constipation by:","Inhibiting myenteric ACh release and raising sphincter tone",["Raising VIP","Blocking CCK","Increasing secretin"],"Reduces propulsion.")
+);
+D[1].g.push(
+q("Gastrin-secreting G cells are located mainly in the:","Antrum",["Fundus","Body","Duodenal crypts"],"Pyloric glands."),
+q("The most important phase for pancreatic secretion is:","Intestinal",["Cephalic","Gastric","Interdigestive"],"CCK and secretin."),
+q("As salivary flow rate increases, saliva:","Becomes closer to plasma (higher Na⁺)",["Becomes more hypotonic","Loses bicarbonate","Gains K⁺"],"Less time for duct modification."),
+q("The gallbladder concentrates bile by:","Absorbing water and electrolytes",["Secreting bile salts","Adding mucin","Reabsorbing cholesterol only"],"Concentration up to 5–20×."),
+q("In parietal cells, Cl⁻ reaches the lumen via:","Cl⁻ channels",["H⁺/K⁺ ATPase","Na⁺/K⁺ ATPase","NKCC2"],"HCO₃⁻ exits via Cl⁻/HCO₃⁻ exchange."),
+q("Acinar cells of the pancreas secrete mainly:","Enzymes",["Bicarbonate","Mucus","Secretin"],"Ducts supply HCO₃⁻.")
+);
+D[1].c.push(
+q("Prolonged vomiting causes:","Hypochloraemic metabolic alkalosis",["Metabolic acidosis","Respiratory alkalosis","Hyperkalaemia"],"Loss of HCl, volume depletion and renal H⁺ loss."),
+q("Cholestyramine lowers cholesterol by:","Binding bile salts in the gut",["Blocking HMG-CoA","Increasing secretin","Raising CCK"],"Liver converts more cholesterol to bile acids."),
+q("Sjögren syndrome causes dental caries because of:","Loss of saliva buffering and antimicrobials",["Excess mucus","Excess amylase","Low gastric acid"],"Xerostomia."),
+q("After truncal vagotomy:","Cephalic acid secretion falls",["Gastrin rises first","Gastric emptying speeds up","Secretin falls"],"Pyloric dysfunction may impair emptying.")
+);
+D[2].g.push(
+q("Monosaccharides leave the enterocyte basolaterally via:","GLUT2",["SGLT1","GLUT5","PepT1"],"Facilitated diffusion."),
+q("Re-esterification of fatty acids into triglycerides occurs in the:","Smooth ER of enterocytes",["Lysosome","Golgi only","Lacteal"],"Then packaged into chylomicrons."),
+q("Folate is absorbed mainly in the:","Proximal small intestine",["Terminal ileum","Colon","Stomach"],"B12 is terminal ileum."),
+q("Space of Disse lies between:","Sinusoidal endothelium and hepatocytes",["Hepatocytes and bile canaliculi","Portal vein and artery","Kupffer cells and veins"],"Permits exchange."),
+q("The liver stores:","Vitamins A, D, B12 and iron",["Vitamin C and K only","Vitamin B6 only","Sodium"],"Large reserves of B12."),
+q("Unconjugated bilirubin travels in blood bound to:","Albumin",["Transferrin","Globulin","Ferritin"],"Hepatocytes conjugate with glucuronic acid.")
+);
+D[2].c.push(
+q("Mild jaundice during fasting with otherwise normal tests suggests:","Gilbert syndrome (reduced UGT activity)",["Dubin–Johnson","Haemolysis","Obstruction"],"Unconjugated, benign."),
+q("Crigler–Najjar type I lacks:","UDP-glucuronyl transferase",["Lipase","Lactase","Colipase"],"Severe unconjugated hyperbilirubinaemia."),
+q("Short bowel syndrome causes:","Malabsorption of fluid, fat and nutrients",["Hypergastrinaemia only","Low bilirubin","Excess absorption"],"Reduced surface area and transit time."),
+q("Pancreatic enzyme replacement is taken:","With meals",["Fasting","At bedtime only","With antacids only"],"Enzymes must mix with chyme.")
+);
+D[3].g.push(
+q("A higher filtration fraction raises peritubular:","Oncotic pressure",["Hydrostatic pressure","Kf","RBF"],"Favours reabsorption."),
+q("The pontine micturition centre:","Coordinates detrusor contraction with sphincter relaxation",["Is only sensory","Sets GFR","Controls pudendal motor neurons"],"Cortex provides voluntary control."),
+q("Renal blood flow is about:","1100 ml/min",["300 ml/min","2500 ml/min","50 ml/min"],"RPF ≈ 625."),
+q("Prostaglandins in the kidney:","Dilate afferent arterioles",["Constrict efferent","Raise renin only","Reduce RBF"],"Protect during volume depletion."),
+q("Juxtaglomerular cells are modified:","Smooth muscle cells of the afferent arteriole",["Endothelial cells","Podocytes","Tubular cells"],"Secrete renin."),
+q("The efferent arteriole leads to:","Peritubular capillaries and vasa recta",["Glomerulus","Arcuate vein","Bowman's space"],"Portal-like arrangement.")
+);
+D[3].c.push(
+q("BPH can cause hydronephrosis by raising:","Bowman's capsule pressure",["πGC","Kf","PGC"],"Reduces GFR."),
+q("Early diabetic nephropathy shows hyperfiltration due to:","Afferent dilation",["Efferent dilation","Low Kf","Low RPF"],"Raised intraglomerular pressure."),
+q("Unilateral renal artery stenosis causes hypertension via:","Renin–angiotensin activation",["ADH","ANP excess","Low aldosterone"],"Goldblatt physiology."),
+q("Initial spinal shock causes the bladder to be:","Atonic",["Spastic","Hyperreflexic","Normal"],"Reflex returns later.")
+);
+D[4].g.push(
+q("The thin ascending limb reabsorbs NaCl:","Passively",["Via NKCC2","Via ENaC","Via NCC"],"Impermeable to water."),
+q("The early DCT reabsorbs about ___ of filtered NaCl.","5%",["25%","65%","1%"],"Via NCC."),
+q("Thick ascending limb Ca²⁺ reabsorption is:","Paracellular",["Via TRPV5","Via SGLT","Via AQP2"],"Driven by lumen-positive potential."),
+q("Renal dopamine:","Inhibits proximal Na⁺ reabsorption",["Raises Na⁺ reabsorption","Raises renin","Constricts afferents"],"Promotes natriuresis."),
+q("PAH secretion is mainly in the:","Proximal tubule",["DCT","Collecting duct","Thick limb"],"Organic anion transporters."),
+q("Which cells secrete K⁺?","Principal cells",["Alpha-intercalated cells","Podocytes","JG cells"],"Via ROMK/BK.")
+);
+D[4].c.push(
+q("Bartter syndrome resembles:","Chronic loop diuretic use",["Thiazide use","Spironolactone use","Acetazolamide use"],"NKCC2 defect."),
+q("Gitelman syndrome resembles:","Thiazide use",["Loop diuretics","Amiloride","Mannitol"],"NCC defect: hypocalciuria."),
+q("Type 1 distal RTA is due to impaired:","Alpha-intercalated H⁺ secretion",["Proximal HCO₃⁻ reabsorption","Aldosterone production","AQP2 trafficking"],"Cannot acidify urine."),
+q("Mannitol promotes diuresis by:","Osmotically retaining tubular water",["Blocking NKCC2","Blocking ENaC","Raising ADH"],"Freely filtered, not reabsorbed.")
+);
+D[5].g.push(
+q("Vasa recta blood flow is kept low to:","Avoid washing out the gradient",["Increase GFR","Raise urea","Lower ADH"],"Slow flow with countercurrent exchange."),
+q("ADH release rises when plasma osmolarity exceeds about:","280–285 mOsm/L",["200","350","450"],"Very sensitive set point."),
+q("Dry mouth stimulates thirst via:","Oral and pharyngeal receptors",["V2 receptors","Aldosterone","Renin"],"Short-term relief before absorption."),
+q("Water leaves principal cells basolaterally via:","AQP3 and AQP4",["AQP2","ENaC","NKCC2"],"AQP2 is apical."),
+q("Maximal urine osmolality limits water conservation because it determines:","Obligatory urine volume",["GFR","FF","RPF"],"Solute load ÷ max osmolality."),
+q("Loss of the medullary gradient reduces:","Water reabsorption in collecting ducts",["GFR","Plasma osmolarity","Renin"],"ADH becomes ineffective.")
+);
+D[5].c.push(
+q("Water deprivation plus desmopressin that concentrates urine indicates:","Central DI",["Nephrogenic DI","Primary polydipsia","SIADH"],"Kidney responds to exogenous ADH."),
+q("Marathon runners drinking excess water risk:","Hyponatraemia",["Hypernatraemia","Hypercalcaemia","Hyperkalaemia"],"Sweat loss plus water excess."),
+q("Elderly patients become dehydrated because of:","Blunted thirst",["Excess ADH","High GFR","Low aldosterone"],"Reduced osmoreceptor response."),
+q("Polyuria with high blood glucose is called:","Osmotic diuresis",["Water diuresis","Pressure diuresis","DI"],"Glycosuria carries water.")
+);
+D[6].g.push(
+q("Aldosterone secretion is stimulated by angiotensin II and:","Raised plasma K⁺",["Low K⁺","ANP","Low Na⁺ only"],"Direct adrenal effect."),
+q("Phosphate reabsorption in the proximal tubule uses:","Na⁺-phosphate cotransport",["SGLT2","NHE3 only","NKCC2"],"Secondary active."),
+q("The physiologically active plasma calcium is:","Ionised",["Protein-bound","Complexed","Total"],"Affected by pH and albumin."),
+q("Calcitonin has ___ effect on renal Ca²⁺ handling normally.","Minor",["Major","Opposite to PTH","None at all"],"Bone effects predominate."),
+q("Mean circulatory filling pressure rises with:","Increased blood volume",["Lower volume","Vasodilation","Low sodium"],"Raises venous return."),
+q("TRPM6 mediates:","Mg²⁺ entry in the DCT",["Ca²⁺ entry","K⁺ exit","Water entry"],"Mutations cause hypomagnesaemia.")
+);
+D[6].c.push(
+q("Tumour lysis syndrome causes:","Hyperkalaemia and hyperphosphataemia",["Hypokalaemia","Hypercalcaemia","Hypernatraemia"],"Release of intracellular contents."),
+q("Loop diuretics cause hypokalaemia partly by:","Increasing distal flow and Na⁺ delivery",["Blocking ROMK","Lowering aldosterone","Raising insulin"],"Enhances K⁺ secretion."),
+q("In hypoalbuminaemia, total calcium is low but ionised:","Often normal",["Low","High","Absent"],"Only bound fraction falls."),
+q("Primary hyperaldosteronism presents with:","Hypertension, hypokalaemia, metabolic alkalosis",["Hypotension, hyperkalaemia","Hyponatraemia, acidosis","Hypercalcaemia only"],"Na⁺ retention, K⁺/H⁺ loss.")
+);
+D[0].g.push(
+q("The main excitatory enteric neurotransmitters are:","ACh and substance P",["VIP and NO","Norepinephrine and ATP","Somatostatin and GABA"],"VIP/NO/ATP are inhibitory."),
+q("Increased colonic motility after food enters the stomach is the:","Gastrocolic reflex",["Colonoileal reflex","Enterogastric reflex","Rectosphincteric reflex"],"Mediated by hormones and neural pathways."),
+q("The chewing reflex consists of:","Bolus stretch inhibiting then rebound-contracting jaw muscles",["Continuous jaw contraction","Cortical-only control","Vagal control"],"Brainstem-mediated."),
+q("The swallowing centre lies in the:","Medulla and lower pons",["Midbrain","Cerebellum","Hypothalamus"],"Coordinates the pharyngeal stage."),
+q("The migrating motor complex is promoted by:","Motilin during fasting",["Gastrin","Secretin","CCK"],"Recurs about every 90 minutes."),
+q("Sympathetic GI fibres synapse in:","Prevertebral ganglia (celiac, mesenteric)",["Enteric plexuses only","Pelvic ganglia","Dorsal root ganglia"],"Postganglionic fibres release norepinephrine."),
+q("The myenteric plexus is essential for:","Coordinated peristalsis",["Mucosal blood flow","Muscularis mucosae","Gallbladder filling"],"Block it and peristalsis fails.")
+);
+D[1].g.push(
+q("Pancreatic juice pH and daily volume are about:","8.0–8.3; 1000 ml",["1.0; 1500 ml","6.5; 100 ml","7.8; 200 ml"],"Bicarbonate-rich."),
+q("Large intestine mucus secretion is stimulated by:","Tactile stimulation and pelvic parasympathetic nerves",["Secretin","CCK","Gastrin"],"Increases in irritation/diarrhoea."),
+q("Daily gastric juice volume is about:","1500 ml",["200 ml","3000 ml","500 ml"],"pH 1–3.5."),
+q("The strongest G-cell stimulus is:","Peptides and amino acids in the antrum",["Fat","Acid","Glucose"],"Acid inhibits it."),
+q("GIP is released by ___ in response to:","K cells; glucose and fat",["S cells; acid","I cells; fat","G cells; peptides"],"Stimulates insulin and inhibits gastric activity."),
+q("Enteropeptidase is a:","Brush-border enzyme",["Pancreatic enzyme","Gastric enzyme","Biliary enzyme"],"Activates trypsinogen."),
+q("Normal saliva daily volume and pH:","~1000 ml; 6–7",["~200 ml; 2","~3000 ml; 8","~500 ml; 9"],"Bicarbonate buffering.")
+);
+D[2].g.push(
+q("Maltase hydrolyses:","Maltose into two glucose",["Lactose","Sucrose","Starch"],"Brush-border."),
+q("Trehalase substrate:","Trehalose",["Maltose","Lactose","Isomaltose"],"Yields glucose."),
+q("Most daily water absorption occurs in the:","Small intestine",["Colon","Stomach","Rectum"],"Follows solute absorption."),
+q("Vitamin C absorption involves:","Na⁺-dependent transport",["Micelles","Intrinsic factor","GLUT5"],"Water-soluble."),
+q("Sinusoidal endothelium is:","Fenestrated",["Continuous","Tight-junctioned","Absent"],"Allows exchange."),
+q("Deaminated amino acid nitrogen is eliminated as:","Urea via the liver",["Uric acid mainly","Creatinine","Ammonia in bile"],"Excreted by kidney."),
+q("Intestinal Ca²⁺ absorption is increased by:","Calcitriol",["Calcitonin","Cortisol","Insulin"],"Induces calbindin.")
+);
+D[3].g.push(
+q("Protein in Bowman's space normally:","Is nearly absent",["Equals plasma","Is high","Is oncotically significant"],"So πBS ≈ 0."),
+q("Podocyte foot processes form:","Filtration slits",["Fenestrae","Tight junctions","Brush border"],"With slit diaphragm."),
+q("Erythropoietin is produced by:","Peritubular interstitial cells in response to hypoxia",["Podocytes","Macula densa","Proximal epithelium"],"Raises red cell mass."),
+q("1α-hydroxylase activating vitamin D is in the:","Proximal tubule",["Collecting duct","Podocyte","Macula densa"],"Stimulated by PTH."),
+q("Which comes first in renal vasculature?","Arcuate artery before interlobular artery",["Interlobular before arcuate","Afferent before interlobar","Efferent before glomerulus"],"Interlobar → arcuate → interlobular."),
+q("Low NaCl at the macula densa causes:","Renin release and afferent dilation",["Afferent constriction","Reduced renin","Efferent dilation"],"Restores GFR."),
+q("Renal sympathetic stimulation increases:","Tubular Na⁺ reabsorption and renin",["GFR always","Urine flow","ANP"],"Via α and β₁.")
+);
+D[4].g.push(
+q("Late PCT glucose reabsorption uses:","SGLT1",["SGLT2","GLUT5","NKCC2"],"Early PCT uses SGLT2."),
+q("Approximately what fraction of filtered water is reabsorbed in the loop?","About 15–20%",["65%","5%","90%"],"Mostly descending limb."),
+q("Aldosterone raises:","ENaC and Na⁺/K⁺ ATPase activity",["NKCC2","AQP2 only","SGLT2"],"Increases Na⁺ uptake and K⁺ secretion."),
+q("H⁺ secretion in alpha-intercalated cells uses:","H⁺ ATPase and H⁺/K⁺ ATPase",["NHE3","ENaC","NKCC2"],"Primary active."),
+q("Normal glucose clearance is:","Zero",["125 ml/min","Equal to GFR","Equal to RPF"],"Fully reabsorbed below Tm."),
+q("Urea clearance is below GFR because urea is:","Partially reabsorbed",["Secreted","Not filtered","Metabolised"],"Variable by flow state."),
+q("Renal ammonium production arises from:","Glutamine metabolism",["Urea breakdown","Creatinine","Glycine"],"Contributes to acid excretion.")
+);
+D[5].g.push(
+q("Inner medullary osmolarity can reach about:","1200–1400 mOsm/L",["300","600","2400"],"Cortex ≈300."),
+q("V2 receptors couple to:","Gs (cAMP)",["Gq","Gi","Gs and Gq"],"V1 uses Gq."),
+q("Dilute urine requires:","Low ADH and an intact diluting segment",["High ADH","Low GFR","High aldosterone"],"TAL removes solute without water."),
+q("Total body sodium chiefly determines:","ECF volume",["Plasma Na⁺ concentration","ICF volume","Osmolarity alone"],"Concentration reflects water balance."),
+q("UT-A1 is found in the:","Inner medullary collecting duct",["PCT","TAL","DCT"],"Regulated by ADH."),
+q("Nausea affects ADH by:","Strongly stimulating release",["Suppressing","Neutral","Lowering osmolarity"],"A potent non-osmotic stimulus."),
+q("Osmoreceptor shrinkage from hyperosmolarity leads to:","Increased ADH release",["Decreased ADH release","Increased renin only","Decreased thirst"],"Also stimulates thirst.")
+);
+D[6].g.push(
+q("Phosphate normally reabsorbed:","~80–85%",["20%","50%","100%"],"Varies with intake and PTH."),
+q("Proximal Mg²⁺ reabsorption is about:","15–20%",["65–70%","90%","5%"],"TAL does the bulk."),
+q("Distal tubule Ca²⁺ reabsorption accounts for about:","8–10%",["65%","25%","0%"],"Hormonally regulated."),
+q("Increased distal flow rate:","Increases K⁺ secretion",["Decreases K⁺ secretion","No effect","Increases K⁺ reabsorption"],"Keeps luminal K⁺ low."),
+q("BNP is released from:","Ventricles",["Atria only","Adrenals","Kidney"],"With ANP promotes natriuresis."),
+q("Lymphatic obstruction causes oedema by:","Retaining interstitial protein and fluid",["Raising oncotic pressure in capillaries","Lowering capillary pressure","Raising renin"],"Impaired return."),
+q("Aldosterone feedback for K⁺ is:","Direct: high K⁺ raises aldosterone",["Via ANP","Via PTH","Via renin only"],"Maintains K⁺ balance.")
+);
+const A=document.getElementById('app');let S={};
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function menu(){S.mode=S.mode||'g';A.innerHTML=`<h1>Physiology Quiz</h1><small>Guyton &amp; Hall · Weeks 1–7</small>
+<div class="seg" style="margin-top:16px">${[['g','General'],['c','Clinical'],['a','Both']].map(([k,l])=>`<button class="${S.mode==k?'on':''}" onclick="S.mode='${k}';menu()">${l}</button>`).join('')}</div>
+<div class="grid">${D.map((d,i)=>`<button onclick="start(${i})"><b>Week ${i+1}</b><br><span class="m">${d.t}</span></button>`).join('')}
+<button class="pri" onclick="start(-1)"><b>All weeks</b><br>Mixed</button></div>`}
+function start(i){let L=[];(i<0?D:[D[i]]).forEach(d=>{if(S.mode!='c')L.push(...d.g.map(x=>({...x,k:'General'})));if(S.mode!='g')L.push(...d.c.map(x=>({...x,k:'Clinical'})))});
+S.L=sh(L).map(x=>({...x,o:sh(x.o.map((t,j)=>({t,r:!j})))}));S.i=0;S.s=0;show()}
+function show(){const x=S.L[S.i];A.innerHTML=`<small>${S.i+1}/${S.L.length} · Score ${S.s}</small><div class="bar"><i style="width:${S.i/S.L.length*100}%"></i></div>
+<span class="tag">${x.k}</span><div class="q">${x.q}</div>${x.o.map((o,j)=>`<button class="o" onclick="pick(${j})">${o.t}</button>`).join('')}<div id="f"></div>`}
+function pick(j){const x=S.L[S.i];if(x.d)return;x.d=1;const b=document.querySelectorAll('.o');
+b.forEach((e,k)=>{e.disabled=1;if(x.o[k].r)e.classList.add('ok')});if(!x.o[j].r)b[j].classList.add('no');else S.s++;
+f.innerHTML=`<div class="ex">${x.e}</div><button class="pri" onclick="nxt()">${S.i+1<S.L.length?'Next':'Finish'}</button>`}
+function nxt(){S.i++;S.i<S.L.length?show():A.innerHTML=`<h1>${S.s}/${S.L.length}</h1><p>${Math.round(S.s/S.L.length*100)}% correct</p><button class="pri" onclick="menu()">Back to menu</button>`}
+menu();
+</script><footer id="site-footer" style="padding:18px 24px;margin-top:24px;text-align:center;font:14px/1.4 system-ui,sans-serif;color:#a7b0a2;border-top:1px solid #2c2121">Property of Jonathan D’Costa</footer>
+</body></html>
