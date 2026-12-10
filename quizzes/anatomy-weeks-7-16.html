@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Property of Jonathan D’Costa – Anatomy question bank, weeks 7–16</title>
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#14212b;--mut:#5b6b78;--line:#d5dde4;--acc:#0b6e8a;--ok:#1b7f4b;--okb:#e3f4ea;--no:#b3261e;--nob:#fbe6e4}
+@media(prefers-color-scheme:dark){:root{--bg:#10171d;--card:#18222a;--ink:#e6edf2;--mut:#93a4b1;--line:#2b3944;--acc:#5cc0dc;--ok:#6fd49b;--okb:#17352600;--no:#ff8a80;--nob:#3a1d1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,'Times New Roman',serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 8px}
+h1{font-size:1.5rem;margin:0 0 4px}p.sub{margin:0 0 16px;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+nav button{font:inherit;font-size:.9rem;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mut)}
+#bar button{font:inherit;padding:4px 10px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.q h3{font-size:1rem;margin:0 0 10px}
+.o{display:block;width:100%;text-align:left;font:inherit;padding:8px 10px;margin:5px 0;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--acc)}.o:focus-visible,nav button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.o.ok{border-color:var(--ok);background:var(--okb);color:var(--ok)}.o.no{border-color:var(--no);background:var(--nob);color:var(--no)}
+.e{margin:8px 0 0;color:var(--mut);font-size:.92rem}
+footer{text-align:center;color:var(--mut);padding:18px;font-size:.9rem}
+</style></head><body>
+<a href="../index.html" id="back-to-library" style="position:fixed;top:10px;left:10px;z-index:99999;background:rgba(15,10,10,.92);color:#f1faee;border:1px solid #556f44;padding:7px 14px;border-radius:99px;font:500 14px/1.2 system-ui,sans-serif;text-decoration:none">&larr; Library</a>
+
+<main>
+<h1>Anatomy question bank, weeks 7–16</h1>
+<p class="sub">Core Body Systems III. Based on Moore's Clinically Oriented Anatomy, 7th ed. Week 8 is the midterm.</p>
+<nav id="tabs"></nav>
+<div id="bar"><span id="sc"></span><button id="rs">Restart week</button></div>
+<div id="qs"></div>
+</main>
+<footer>Property of Jonathan D’Costa</footer>
+<script>
+const W={
+"Week 7 · GI development":[
+["Around which axis, and by how much, does the midgut rotate as it returns to the abdomen?",["90° around the celiac trunk","180° around the IMA","270° around the SMA","360° around the portal vein"],2,"270° around the SMA. Malrotation can lead to volvulus."],
+["An ileal (Meckel) diverticulum is a remnant of which structure?",["Urachus","Allantois","Omphaloenteric duct","Cloacal membrane"],2,"It sits on the antimesenteric border of the ileum and can hold ectopic gastric tissue."],
+["Visceral pain from the appendix is first felt in which region?",["Epigastric","Hypogastric","Periumbilical","Right iliac fossa"],2,"Midgut derivatives refer pain to the periumbilical region."],
+["Failure of the physiologically herniated midgut to return to the abdomen causes:",["Gastroschisis","Omphalocele","Hirschsprung disease","Imperforate anus"],1,"Omphalocele: abdominal contents remain in the umbilical cord, covered by a membrane."],
+["Which artery supplies the midgut derivatives?",["Celiac trunk","Superior mesenteric artery","Inferior mesenteric artery","Renal artery"],1,"The SMA supplies the small intestine distal to the bile duct through most of the transverse colon."],
+["What happens to most of the duodenal mesentery in development?",["It stays free","It fuses to the posterior wall, making the duodenum secondarily retroperitoneal","It becomes the greater omentum","It forms the falciform ligament"],1,"This fusion lets the duodenum and pancreas be mobilized surgically."],
+["The epithelium lining the GI tract derives from:",["Ectoderm","Endoderm","Splanchnic mesoderm","Neural crest"],1,"Mucosal epithelium and glands are endodermal. Muscle and connective tissue are splanchnic mesoderm; enteric neurons are neural crest."],
+["The foregut-midgut junction lies at the:",["Pylorus","Opening of the bile duct into the duodenum","Duodenojejunal flexure","Ileocecal junction"],1,"The foregut ends just distal to the bile duct opening (major duodenal papilla)."],
+["The midgut-hindgut junction lies at the:",["Hepatic flexure","Junction of proximal two-thirds and distal third of the transverse colon","Splenic flexure","Rectosigmoid junction"],1,"The distal third of the transverse colon onward is hindgut, supplied by the IMA."],
+["Which structure is a hindgut derivative?",["Appendix","Sigmoid colon","Second part of duodenum","Jejunum"],1,"Hindgut: distal transverse colon, descending and sigmoid colon, rectum and upper anal canal."],
+["A newborn chokes on the first feed, drools, and has gas in the stomach. Most likely:",["Pyloric stenosis","Esophageal atresia with distal tracheoesophageal fistula","Duodenal atresia","Hirschsprung disease"],1,"Gas in the stomach means air passes through a distal fistula. Polyhydramnios is common."],
+["A 4-week-old boy has projectile non-bilious vomiting and a palpable olive-shaped epigastric mass. Diagnosis?",["Duodenal atresia","Infantile hypertrophic pyloric stenosis","Midgut volvulus","Meckel diverticulum"],1,"Pyloric muscle hypertrophy blocks the outlet. Vomit is non-bilious because the block lies proximal to the bile duct."],
+["A neonate with Down syndrome has bilious vomiting and a double-bubble sign. Most likely:",["Duodenal atresia","Esophageal atresia","Gastroschisis","Imperforate anus"],0,"Failure of recanalization of the duodenum."],
+["Annular pancreas results from abnormal migration of the:",["Dorsal pancreatic bud","Ventral pancreatic bud","Hepatic diverticulum","Cystic duct"],1,"The ventral bud encircles the duodenum and can obstruct it."],
+["Which statement about pancreatic development is correct?",["The ventral bud forms the body and tail","The ventral bud forms the uncinate process and part of the head","The dorsal bud forms only the uncinate process","Both buds form the tail"],1,"The dorsal bud forms the body, tail and most of the head."],
+["Hepatocytes and the biliary tree arise from the:",["Hepatic diverticulum of foregut endoderm","Dorsal mesogastrium","Midgut loop","Cloaca"],0,"The septum transversum contributes connective tissue."],
+["The lesser omentum and falciform ligament derive from the:",["Dorsal mesogastrium","Ventral mesentery (ventral mesogastrium)","Mesoduodenum","Urorectal septum"],1,"Ventral mesentery exists only in the foregut region."],
+["The greater omentum derives from the:",["Ventral mesogastrium","Dorsal mesogastrium","Mesoduodenum","Septum transversum"],1,"The dorsal mesogastrium also forms the gastrosplenic and splenorenal ligaments."],
+["After the stomach rotates 90° clockwise, the left vagus nerve lies on its:",["Anterior surface","Posterior surface","Greater curvature only","Fundus only"],0,"The right vagus ends up posterior."],
+["The omental bursa (lesser sac) forms as a result of:",["Stomach rotation and expansion of the dorsal mesogastrium","Fusion of the mesoduodenum","Herniation of the midgut","Descent of the testis"],0,"The bursa develops in clefts of the dorsal mesogastrium."],
+["Which organ is secondarily retroperitoneal?",["Transverse colon","Ascending colon","Jejunum","Sigmoid colon"],1,"Ascending and descending colon, most of the duodenum and the pancreas fuse to the posterior wall."],
+["In midgut volvulus, twisting of the mesentery threatens the blood supply from which artery?",["Celiac trunk","Superior mesenteric artery","Inferior mesenteric artery","Left gastric artery"],1,"Malrotation predisposes to volvulus around the SMA."],
+["Which feature distinguishes gastroschisis from omphalocele?",["Bowel protrudes beside the umbilicus without a sac","Bowel is covered by a membrane in the cord","It is usually linked to trisomies","The liver always herniates"],0,"Omphalocele has a sac and associated anomalies."],
+["Hirschsprung disease results from failure of which cells to reach the distal colon?",["Neural crest cells","Splanchnic mesoderm","Endodermal cells","Notochord cells"],0,"Absent enteric ganglia cause functional obstruction and proximal megacolon."],
+["The cloaca is divided into the urogenital sinus and anorectal canal by the:",["Urorectal septum","Tracheoesophageal septum","Septum transversum","Aorticopulmonary septum"],0,"Defects cause anorectal malformations."],
+["The anal canal above the pectinate line derives from:",["Hindgut endoderm","Proctodeum ectoderm","Mesonephric duct","Neural crest"],0,"Below the line it derives from the proctodeum."],
+["The cecal diverticulum arises from the:",["Cranial limb of the midgut loop","Caudal limb of the midgut loop","Foregut","Hepatic diverticulum"],1,"The caudal limb forms cecum, appendix, ascending colon and proximal transverse colon."],
+["Physiologic herniation of the midgut into the umbilical cord occurs because:",["The abdominal cavity is too small for the growing gut and liver","The gut is tethered to the yolk sac","Abdominal muscles have failed","There is excess amniotic fluid"],0,"The gut returns as the abdominal cavity enlarges."],
+["The spleen develops from:",["Foregut endoderm","Mesenchyme in the dorsal mesogastrium","Ventral mesentery","Hepatic diverticulum"],1,"It is mesodermal and not a gut derivative."],
+["A newborn discharges fecal material from the umbilicus. The most likely cause is:",["Patent urachus","Patent omphaloenteric duct","Omphalocele","Gastroschisis"],1,"A patent urachus would leak urine."]],
+"Week 9 · Kidneys, ureters":[
+["Which is NOT a site of ureteric constriction?",["Ureteropelvic junction","Crossing the pelvic brim","Passage through the bladder wall","Midway along psoas major"],3,"The three constrictions are the ureteropelvic junction, pelvic brim and bladder wall."],
+["Which statement about kidney position is correct?",["The left lies lower because of the spleen","Both are intraperitoneal","The right lies slightly lower because of the liver","The hila lie at T9"],2,"The kidneys are retroperitoneal at about T12 to L3."],
+["Which vein drains into the LEFT renal vein but not the right?",["Right gonadal vein","Right suprarenal vein","Left gonadal vein","Inferior mesenteric vein"],2,"Left gonadal and left suprarenal veins enter the left renal vein."],
+["A bifid ureter results from:",["Incomplete division of the ureteric bud","Persistent urachus","Fused kidney poles","Failure of mesonephric duct regression"],0,"The ureteric bud is the primordium of the ureter and renal pelvis."],
+["From deep to superficial, the layers around the kidney are:",["Perirenal fat, capsule, renal fascia, pararenal fat","Capsule, perirenal fat, renal fascia, pararenal fat","Capsule, renal fascia, perirenal fat, pararenal fat","Capsule, pararenal fat, renal fascia, perirenal fat"],1,"Fibrous capsule, perirenal fat, renal fascia, then pararenal fat."],
+["In the abdomen the ureter runs on the anterior surface of which muscle?",["Quadratus lumborum","Psoas major","Iliacus","Piriformis"],1,"The ureter descends on psoas major, then crosses the pelvic brim."],
+["At the renal hilum, from anterior to posterior, the structures are:",["Vein, artery, renal pelvis","Artery, vein, renal pelvis","Renal pelvis, artery, vein","Vein, renal pelvis, artery"],0,"Renal vein, renal artery, then renal pelvis."],
+["Which statement about segmental renal arteries is correct?",["They are end arteries, so occlusion infarcts a segment","They anastomose freely","They arise from the renal vein","Each kidney has only two"],0,"Each kidney has five arterial segments."],
+["Which statement about the renal arteries is correct?",["The left is longer","The right passes posterior to the IVC","Both pass anterior to the renal veins","They arise from the SMA"],1,"The right is longer because the aorta lies left of midline."],
+["The renal arteries arise from the aorta at about which level?",["T10","T12","L1–L2","L4"],2,"Just inferior to the SMA origin."],
+["Which structure lies directly anterior to the right kidney?",["Stomach","Spleen","Descending part of duodenum","Tail of pancreas"],2,"The right kidney also contacts the liver and hepatic flexure. Stomach, spleen and pancreatic tail relate to the left."],
+["A flank incision above the 12th rib to reach the kidney risks entering the:",["Pleural cavity (costodiaphragmatic recess)","Peritoneal cavity only","Pericardial sac","Lesser sac"],0,"The upper kidney lies near the pleural recess."],
+["Urine passes through which sequence?",["Papilla, minor calyx, major calyx, renal pelvis, ureter","Papilla, major calyx, minor calyx, renal pelvis, ureter","Minor calyx, papilla, renal pelvis, major calyx, ureter","Renal pelvis, major calyx, minor calyx, papilla, ureter"],0,"Each papilla projects into a minor calyx."],
+["Cortical tissue that extends between the renal pyramids is called the:",["Medullary rays","Renal columns","Renal papillae","Arcuate arteries"],1,"Renal columns carry vessels toward the cortex."],
+["A horseshoe kidney fails to ascend because it is held up by the:",["Superior mesenteric artery","Inferior mesenteric artery","Renal artery","Celiac trunk"],1,"The fused lower poles catch under the IMA origin."],
+["The pelvic part of the ureter is supplied mainly by branches of the:",["Internal iliac artery","External iliac artery","Inferior epigastric artery","Lumbar arteries"],0,"For example the vesical and uterine arteries."],
+["Ureteric colic radiates from loin to groin through which dermatomes?",["T5–T9","T11–L2","L4–S1","S2–S4"],1,"Referred pain follows the ureter's sympathetic segments."],
+["In the abdomen, the gonadal vessels cross the ureter:",["Anteriorly","Posteriorly","Laterally without crossing","Not at all"],0,"The ureter lies posterior to them."],
+["The right ureter descends:",["Lateral to the IVC","Anterior to the IVC","Posterior to the IVC","Medial to the aorta"],0,"The left ureter lies lateral to the aorta."],
+["The suprarenal gland develops as:",["Cortex from mesoderm, medulla from neural crest","Cortex from neural crest, medulla from mesoderm","Both from endoderm","Both from ectoderm"],0,"Chromaffin cells are neural crest derived."],
+["Which is NOT a source of suprarenal arteries?",["Inferior phrenic artery","Aorta","Renal artery","Superior mesenteric artery"],3,"Supply: inferior phrenic (superior), aorta (middle), renal (inferior)."],
+["Chromaffin cells of the suprarenal medulla are innervated by:",["Preganglionic sympathetic fibers","Postganglionic sympathetic fibers","Vagal parasympathetic fibers","Somatic motor fibers"],0,"They act like postganglionic neurons."],
+["Marked weight loss can predispose to a mobile (ptotic) kidney through loss of:",["Perirenal fat","Renal capsule","Psoas major","Renal pyramids"],0,"Fat helps hold the kidney in place."],
+["A perinephric abscess can extend inferiorly toward the pelvis because the renal fascia:",["Fuses with the iliac fascia","Is not fused inferiorly","Is absent below L3","Fuses with the peritoneum"],1,"The perirenal space is open inferiorly."],
+["The renal hila lie at about the level of:",["T10","L1 (transpyloric plane)","L4","S1"],1,"The left hilum lies near the transpyloric plane."],
+["In kidney transplantation, the donor renal artery is usually joined to the:",["Abdominal aorta","External iliac artery","Femoral vein","Inferior mesenteric artery"],1,"The graft sits in the iliac fossa; the ureter goes to the bladder."],
+["Accessory renal arteries are:",["Common, usually from the aorta, and end arteries","Rare and from the SMA","Always paired with extra veins","Anastomotic with segmental arteries"],0,"Ligating one can infarct the supplied segment."],
+["Lymph from the kidney drains first to the:",["Lumbar (lateral aortic) nodes","Superficial inguinal nodes","Internal iliac nodes","Axillary nodes"],0,"Renal lymph follows the renal vein to lumbar nodes."],
+["The left renal vein crosses the midline:",["Posterior to the aorta","Anterior to the aorta, inferior to the SMA origin","Anterior to the SMA","Posterior to the IVC"],1,"It passes between the aorta and the SMA."],
+["The renal pelvis is formed by the union of:",["Major calyces","Minor calyces only","Renal papillae","Segmental veins"],0,"It narrows into the ureter at the ureteropelvic junction."]],
+"Week 10 · Bladder, urethra":[
+["After trauma, a full bladder ruptures at its superior surface. Urine collects in the:",["Retropubic space","Peritoneal cavity","Superficial perineal pouch","Ischioanal fossa"],1,"Only the superior surface is covered by peritoneum."],
+["Which male urethral part is shortest, least distensible and surrounded by the external sphincter?",["Prostatic","Spongy","Membranous","Navicular fossa"],2,"The membranous urethra lies in the deep perineal pouch."],
+["Detrusor contraction in micturition is mediated mainly by:",["Sympathetic L1–L2","Pudendal nerve","Genitofemoral nerve","Pelvic splanchnic nerves S2–S4"],3,"Parasympathetic S2–S4. The pudendal nerve supplies the external sphincter."],
+["The smooth-walled trigone of the bladder lies between:",["Apex and fundus","Both ureteric orifices and the internal urethral orifice","Urachus and neck","Fundus only"],1,"Its mucosa is firmly attached to muscle, so it stays smooth."],
+["How long is the female urethra?",["About 4 cm","About 12 cm","About 20 cm","About 8 cm"],0,"Its shortness contributes to the higher rate of urinary tract infection in women."],
+["The ejaculatory ducts open into which part of the male urethra?",["Membranous","Bulbar","Prostatic, on the seminal colliculus","Navicular fossa"],2,"They open beside the prostatic utricle."],
+["The median umbilical ligament, attached to the apex of the bladder, is a remnant of the:",["Urachus","Umbilical artery","Umbilical vein","Omphaloenteric duct"],0,"The urachus connected the fetal bladder to the allantois."],
+["The medial umbilical ligaments are remnants of the:",["Urachi","Obliterated umbilical arteries","Inferior epigastric vessels","Umbilical vein"],1,"The patent proximal part of each umbilical artery gives the superior vesical arteries."],
+["A distended bladder can be tapped above the pubic symphysis without entering the peritoneal cavity because:",["It rises extraperitoneally, lifting the peritoneum off the anterior abdominal wall","It is an intraperitoneal organ","The peritoneum is absent over the pubic symphysis","The urachus guides the needle"],0,"This is the basis of suprapubic catheterization."],
+["In females, the vessel corresponding to the male inferior vesical artery is the:",["Uterine artery","Vaginal artery","Ovarian artery","Obturator artery"],1,"Both come from the internal iliac artery."],
+["The superior vesical arteries arise from the:",["Umbilical artery","Obturator artery","Inferior gluteal artery","Internal pudendal artery"],0,"They supply the superior part of the bladder."],
+["Bladder and prostate cancers can reach the vertebrae through connections of the pelvic venous plexuses with the:",["Internal vertebral venous plexus","Azygos vein only","Hepatic portal vein","Superficial epigastric veins"],0,"These valveless connections allow retrograde flow."],
+["Lymph from most of the bladder drains to the:",["Superficial inguinal nodes","External and internal iliac nodes","Lumbar nodes only","Axillary nodes"],1,"Lymph passes on to common iliac and lumbar nodes."],
+["The internal urethral sphincter of the male:",["Prevents retrograde ejaculation into the bladder","Gives voluntary control of micturition","Is supplied by the pudendal nerve","Is skeletal muscle"],0,"It is smooth muscle under sympathetic control."],
+["The external urethral sphincter is:",["Skeletal muscle under voluntary control via the pudendal nerve","Smooth muscle under parasympathetic control","Part of the detrusor","Supplied by the hypogastric nerve"],0,"It lies in the deep perineal pouch."],
+["In females, the external urethral orifice opens into the:",["Vestibule, anterior to the vaginal orifice","Posterior fornix","Labia majora","Clitoral hood"],0,"The female urethra is short and straight."],
+["About how long is the male urethra?",["4 cm","10 cm","18–22 cm","35 cm"],2,"It runs through the prostate, perineal pouch and penis."],
+["The bulbourethral gland ducts open into the:",["Bulbar part of the spongy urethra","Membranous urethra","Prostatic urethra","Navicular fossa"],0,"The glands lie in the deep perineal pouch."],
+["The widest and most dilatable part of the male urethra is the:",["Prostatic urethra","Membranous urethra","Bulbar urethra","External urethral orifice"],0,"It contains the seminal colliculus and prostatic sinuses."],
+["The narrowest part of the male urethra is the:",["Internal urethral orifice","Membranous urethra","External urethral orifice","Prostatic urethra"],2,"Calculi may lodge there."],
+["Sympathetic innervation of the bladder arises from:",["T11–L2","S2–S4","L4–L5","T5–T9"],0,"It reaches the bladder through the hypogastric plexuses."],
+["Sensation of bladder fullness is carried mainly by afferents in the:",["Pelvic splanchnic nerves (S2–S4)","Genitofemoral nerve","Pudendal nerve only","Vagus nerve"],0,"Pain from the peritoneal surface travels with sympathetic fibers."],
+["The trigone of the bladder develops from:",["Absorbed mesonephric ducts","Allantois","Cloacal membrane","Paramesonephric ducts"],0,"The rest of the bladder derives from the urogenital sinus."],
+["Urine leaking from the umbilicus of a newborn suggests:",["Patent urachus","Patent omphaloenteric duct","Omphalocele","Gastroschisis"],0,"The urachus failed to obliterate."],
+["On cystoscopy, the ridge between the two ureteric orifices is the:",["Interureteric crest","Uvula vesicae","Seminal colliculus","Pectinate line"],0,"It forms the superior border of the trigone."],
+["In females, the bladder base rests on the:",["Anterior vaginal wall and cervix","Rectum directly","Pubic symphysis","Sacrum"],0,"The vesicouterine pouch lies above."],
+["In males, the bladder base is related to the:",["Rectum, with the seminal glands and ductus ampullae between","Pubic symphysis","Bulb of the penis","Obturator internus"],0,"The rectovesical pouch lies above the seminal glands."],
+["Stress incontinence after childbirth is most related to injury of:",["Levator ani and its fascial supports","Detrusor muscle","Ureters","Trigone"],0,"The pelvic floor supports the bladder neck and urethra."],
+["Rupture of the membranous urethra in a pelvic fracture sends urine into the:",["Retropubic space and deep perineal pouch","Scrotum","Ischioanal fossa","Thigh"],0,"Spongy urethral rupture instead fills the superficial pouch."],
+["Vesicoureteric reflux is normally prevented because the ureters:",["Run obliquely through the bladder wall and are compressed as it fills","Have a skeletal sphincter","Open at the bladder apex","Are surrounded by the external sphincter"],0,"A short intramural course predisposes to reflux."]],
+"Week 11 · Endocrine, pharyngeal":[
+["The inferior thyroid artery arises from the:",["Thyrocervical trunk","External carotid artery","Costocervical trunk","Internal thoracic artery"],0,"The recurrent laryngeal nerve lies near it, which matters in thyroidectomy."],
+["A painless midline neck swelling that rises on tongue protrusion is a remnant of the:",["Second pharyngeal cleft","Third pharyngeal pouch","Thyroglossal duct","Omphaloenteric duct"],2,"The thyroid descends from the foramen cecum along the thyroglossal duct."],
+["The inferior parathyroid glands develop from which pharyngeal pouch?",["Second","Third","Fourth","First"],1,"The third pouch forms the inferior parathyroids and thymus. The fourth forms the superior parathyroids."],
+["Which muscle derives from the third pharyngeal arch?",["Stylohyoid","Masseter","Cricothyroid","Stylopharyngeus"],3,"Stylopharyngeus, supplied by CN IX."],
+["Which statement about the suprarenal veins is correct?",["Both drain into the IVC","Both drain into renal veins","Right into IVC, left into left renal vein","Left into IVC, right into right renal vein"],2,"The right vein is short and enters the IVC directly."],
+["The thyroid isthmus usually overlies which tracheal rings?",["1st–2nd","2nd–4th","4th–6th","6th–8th"],1,"The isthmus lies over the 2nd to 4th rings."],
+["The superior thyroid artery usually arises from the:",["External carotid artery","Subclavian artery","Thyrocervical trunk","Internal carotid artery"],0,"It is typically the first branch of the external carotid."],
+["The inferior thyroid veins drain into the:",["Internal jugular veins","Brachiocephalic veins","External jugular veins","Facial veins"],1,"Superior and middle thyroid veins drain to the internal jugular."],
+["A thyroid ima artery most often arises from the:",["Brachiocephalic trunk or aortic arch","Subclavian artery","Common carotid artery","Internal thoracic artery"],0,"It matters in tracheostomy because it ascends in front of the trachea."],
+["Injury to the recurrent laryngeal nerve during thyroidectomy causes:",["Hoarseness from vocal fold paralysis","Loss of pharyngeal sensation","Tongue deviation","Loss of taste"],0,"The nerve lies close to the inferior thyroid artery."],
+["Injury to the external branch of the superior laryngeal nerve during ligation of the superior thyroid artery causes:",["Weak voice and loss of high pitch","Complete aphonia","Loss of sensation above the vocal folds only","Shoulder drop"],0,"It supplies cricothyroid."],
+["The thyroid moves with swallowing because of its attachment to the larynx and trachea through the:",["Pretracheal layer of deep cervical fascia","Prevertebral fascia","Investing layer","Carotid sheath"],0,"The loose sheath of this fascia surrounds the gland."],
+["A pyramidal lobe of the thyroid is:",["A remnant of the thyroglossal duct","A remnant of the ultimobranchial body","Part of the parathyroid","A cervical lymph node"],0,"It ascends from the isthmus toward the hyoid."],
+["The thyroid gland originates from:",["Endoderm at the foramen cecum in the floor of the primitive pharynx","Fourth pharyngeal pouch","Rathke pouch","Neural crest"],0,"It descends in front of the hyoid and larynx."],
+["Parafollicular (C) cells derive from the:",["Ultimobranchial body (fourth pouch)","Thyroglossal duct","Third pouch","Surface ectoderm"],0,"They secrete calcitonin."],
+["The superior parathyroid glands derive from the:",["First pouch","Second pouch","Third pouch","Fourth pouch"],3,"Inferior parathyroids come from the third pouch."],
+["The parathyroid glands are supplied mainly by the:",["Inferior thyroid arteries","Superior thyroid arteries only","Thyroid ima only","Internal thoracic arteries"],0,"The superior thyroid artery may contribute."],
+["The parathyroid glands usually lie on the:",["Posterior surface of the thyroid lobes, within the sheath","Anterior surface of the isthmus","Thymus only","Inside the carotid sheath"],0,"There are usually four glands."],
+["Absent thymus, hypocalcemia and cardiac defects point to failure of development of the:",["Third and fourth pharyngeal pouches","First and second pouches","Second cleft","Thyroglossal duct"],0,"This is DiGeorge syndrome."],
+["The muscles of mastication derive from the:",["First arch (CN V3)","Second arch (CN VII)","Third arch (CN IX)","Fourth arch (CN X)"],0,"Meckel cartilage is also a first-arch structure."],
+["The muscles of facial expression derive from the:",["First arch","Second arch (CN VII)","Third arch","Fourth arch"],1,"Stapes and styloid process are also second-arch derivatives."],
+["The intrinsic laryngeal muscles except cricothyroid derive from the:",["Second arch","Third arch","Fourth arch","Sixth arch (recurrent laryngeal nerve)"],3,"Cricothyroid is a fourth-arch muscle."],
+["The common carotid arteries and proximal internal carotids derive from the:",["Third arch artery","Fourth arch artery","Sixth arch artery","First arch artery"],0,"The external carotid sprouts separately."],
+["The ductus arteriosus derives from the:",["Left sixth arch artery","Left fourth arch artery","Third arch artery","Right sixth arch artery"],0,"Pulmonary arteries also arise from the sixth arch arteries."],
+["The fourth pharyngeal arch artery contributes to the:",["Left part of the aortic arch and proximal right subclavian artery","Common carotid artery","Pulmonary trunk","Ductus arteriosus"],0,"The left and right fourth arch arteries develop asymmetrically."],
+["The auditory tube derives from the:",["First pouch","Second pouch","Third pouch","Fourth pouch"],0,"The first pouch also forms the tympanic cavity and mastoid antrum."],
+["The epithelial lining of the palatine tonsil derives from the:",["First pouch","Second pouch","Third pouch","Fourth pouch"],1,"Lymphoid tissue invades later."],
+["A lateral neck cyst anterior to sternocleidomastoid in a young adult is most likely a remnant of the:",["Second pharyngeal cleft (cervical sinus)","Thyroglossal duct","Third pouch","First arch cartilage"],0,"A thyroglossal cyst is midline instead."],
+["The anterior pituitary derives from:",["Rathke pouch (stomodeal ectoderm)","Neuroectoderm of the diencephalon","Third pouch","Foramen cecum"],0,"The posterior pituitary is neuroectodermal."],
+["The thymus develops from the:",["Third pharyngeal pouch","Second pharyngeal pouch","First pharyngeal arch","Fourth pharyngeal cleft"],0,"It descends into the superior mediastinum."]],
+"Week 12 · Male genital":[
+["In the male pelvis the ureter passes inferior to the:",["Obturator nerve","Ductus deferens","Median umbilical ligament","Internal pudendal artery"],1,"\"Water under the bridge.\""],
+["The usual site of prostatic carcinoma, palpable on rectal exam, is the:",["Posterior lobe (peripheral zone)","Anterior isthmus","Middle lobe","Apex only"],0,"The posterior prostate lies against the rectal ampulla."],
+["Benign prostatic hyperplasia obstructs urine flow mainly through the:",["Peripheral zone","Anterior stroma","Periurethral (middle and lateral lobe) region","Capsule"],2,"Enlargement around the prostatic urethra narrows it."],
+["Which statement about the seminal glands is correct?",["They secrete fructose-rich fluid forming much of the ejaculate","They store sperm","They lie in the deep perineal pouch","They lie anterior to the bladder"],0,"They lie behind the bladder. Sperm are stored in the epididymis and ductus deferens."],
+["A vasectomy removes a segment of which structure?",["Epididymis","Ductus deferens","Ejaculatory duct","Rete testis"],1,"The ductus deferens is cut in the scrotum."],
+["The testicular artery arises from the:",["Internal iliac artery","Abdominal aorta","Inferior epigastric artery","Renal artery"],1,"It arises at about L2 and descends to the deep inguinal ring."],
+["As the ductus deferens enters the pelvis it crosses the:",["Common iliac bifurcation","External iliac vessels","Obturator canal","Greater sciatic foramen"],1,"It enters via the deep inguinal ring and passes over the external iliac vessels, then over the ureter."],
+["The ampulla of the ductus deferens lies:",["Anterior to the bladder","Within the prostate","On the posterior bladder base, medial to the seminal gland","In the deep perineal pouch"],2,"It is the dilated terminal part of the ductus."],
+["The artery to the ductus deferens usually arises from the:",["Inferior epigastric artery","Obturator artery","Superior gluteal artery","Inferior vesical artery"],3,"It anastomoses with the testicular artery."],
+["The superior ends of the seminal glands are covered by:",["Peritoneum of the rectovesical pouch","Peritoneum of the vesicouterine pouch","Pelvic diaphragm","Perineal membrane"],0,"The glands lie between the bladder and rectum."],
+["The seminal glands, ductus deferens and epididymis derive from the:",["Paramesonephric duct","Mesonephric duct","Urogenital sinus","Metanephros"],1,"The paramesonephric ducts regress in males."],
+["The apex of the prostate rests on the:",["Bladder neck","Rectum","Pelvic floor (external urethral sphincter)","Pubic symphysis"],2,"The base is continuous with the bladder neck."],
+["The prostatic venous plexus lies:",["Inside the prostate parenchyma","Anterior to the pubic symphysis","Around the seminal glands","Between the capsule and the prostatic sheath"],3,"It communicates with the vertebral venous plexus."],
+["Which prostatic zone surrounds the ejaculatory ducts?",["Central zone","Peripheral zone","Transition zone","Anterior fibromuscular stroma"],0,"The transition zone surrounds the urethra; the peripheral zone is most often cancerous."],
+["The prostate is supplied mainly by the:",["Superior vesical artery","Inferior vesical artery","Obturator artery","Inferior epigastric artery"],1,"The middle rectal artery also contributes."],
+["Prostatic lymph drains chiefly to the:",["Superficial inguinal nodes","Axillary nodes","Internal iliac and sacral nodes","Inferior mesenteric nodes"],2,"Spread can reach the lumbar nodes."],
+["On digital rectal examination the normal prostate feels:",["Hard and nodular","Soft and boggy","Not palpable","Smooth and firm, with a palpable median sulcus"],3,"Loss of the sulcus suggests enlargement."],
+["The cavernous nerves for erection run along which part of the prostate?",["Posterolateral surface","Anterior surface near the pubic symphysis","Apex of the bladder","Ischial spine"],0,"They can be injured in radical prostatectomy, causing erectile dysfunction."],
+["Erection is mediated by:",["Sympathetic fibers from L1–L2","Parasympathetic pelvic splanchnic nerves (S2–S4)","Somatic fibers from L4","Vagal fibers"],1,"Parasympathetic fibers dilate penile arteries."],
+["Emission of semen into the prostatic urethra is mediated by:",["Parasympathetic fibers S2–S4","Pudendal nerve","Sympathetic fibers from L1–L2","Genitofemoral nerve"],2,"The sympathetic system also closes the internal urethral sphincter."],
+["Rhythmic expulsion of semen during ejaculation involves:",["Detrusor via pelvic splanchnic nerves","Cremaster via genitofemoral nerve","Gluteus maximus","Bulbospongiosus via the pudendal nerve"],3,"This is the somatic component."],
+["Sperm are stored mainly in the:",["Epididymis","Seminal glands","Prostate","Bulbourethral glands"],0,"The tail of the epididymis continues as the ductus deferens."],
+["Varicocele occurs more often on the left because the left testicular vein:",["Drains into the IVC","Drains at a right angle into the left renal vein","Is absent","Drains into the inferior mesenteric vein"],1,"Higher venous pressure favors dilation of the pampiniform plexus."],
+["Which is NOT a content of the spermatic cord?",["Ductus deferens","Pampiniform plexus","Genital branch of the genitofemoral nerve","Pudendal nerve"],3,"The cord also contains the testicular and cremasteric arteries and lymphatics."],
+["The cremasteric reflex involves which nerve?",["Ilioinguinal nerve","Pudendal nerve","Genitofemoral nerve","Obturator nerve"],2,"Stroking the medial thigh elevates the testis (L1–L2)."],
+["A hydrocele is an accumulation of fluid in the:",["Scrotal skin","Tunica vaginalis sac","Epididymis only","Ductus deferens"],1,"It is a remnant of the processus vaginalis."],
+["Testicular pain may be felt periumbilically because its afferents enter the cord at:",["L4","S2–S4","T10","T2"],2,"The testis develops at the T10 level."],
+["The bulbourethral glands secrete:",["Fructose","Sperm","Prostate-specific antigen","Mucus that lubricates the spongy urethra"],3,"Prostate-specific antigen comes from the prostate."],
+["The prostatic utricle is homologous to the:",["Uterus and upper vagina (paramesonephric remnants)","Epididymis","Ovary","Bladder trigone"],0,"It is a small blind pouch on the seminal colliculus."],
+["In males, the lowest part of the peritoneal cavity is the:",["Vesicouterine pouch","Rectovesical pouch","Retropubic space","Paravesical fossa"],1,"There is no vesicouterine or rectouterine pouch in males."]],
+"Week 13 · Female genital, breast":[
+["In an upright woman, free peritoneal fluid collects in the:",["Vesicouterine pouch","Rectouterine pouch","Retropubic space","Paravesical fossa"],1,"It is the lowest part of the peritoneal cavity, reachable through the posterior fornix."],
+["Fertilization normally occurs in which part of the uterine tube?",["Infundibulum","Isthmus","Ampulla","Uterine part"],2,"The ampulla is also the commonest site of tubal ectopic pregnancy."],
+["Which ligament carries the ovarian vessels?",["Suspensory ligament of the ovary","Round ligament of the uterus","Ligament of the ovary","Cardinal ligament"],0,"The ovarian artery comes from the abdominal aorta."],
+["In hysterectomy, which structure is at risk when the uterine artery is clamped near the lateral fornix?",["Obturator nerve","Inferior epigastric artery","Pudendal nerve","Ureter"],3,"The ureter runs inferior to the uterine artery about 2 cm lateral to the cervix."],
+["Most breast lymph drains to the:",["Parasternal nodes","Axillary nodes","Inferior phrenic nodes","Deep cervical nodes"],1,"About 75% goes to axillary nodes."],
+["Skin dimpling over a breast carcinoma is caused by:",["Dermal lymphatic blockage","Invasion of pectoralis major","Shortening of suspensory ligaments","Lateral thoracic vein thrombosis"],2,"Tumor fibrosis shortens the suspensory ligaments (of Cooper)."],
+["The normal position of the uterus is:",["Anteverted and anteflexed","Retroverted and retroflexed","Anteverted and retroflexed","Laterally flexed"],0,"The uterus tilts forward over the bladder."],
+["A culdocentesis needle enters the rectouterine pouch through the:",["Anterior vaginal fornix","Posterior vaginal fornix","Vestibule","Cervical canal"],1,"The posterior fornix is deepest and abuts the pouch."],
+["The uterine artery arises from the:",["External iliac artery","Femoral artery","Internal iliac artery","Abdominal aorta"],2,"It anastomoses with the ovarian artery."],
+["The mesosalpinx suspends the:",["Ovary","Uterine body","Round ligament","Uterine tube"],3,"It is the part of the broad ligament above the mesovarium."],
+["The ovary attaches to the posterior layer of the broad ligament by the:",["Mesovarium","Mesosalpinx","Mesometrium","Suspensory ligament"],0,"The ligament of the ovary joins it to the uterus."],
+["The round ligament of the uterus passes through the:",["Greater sciatic foramen","Deep inguinal ring and inguinal canal","Obturator canal","Femoral canal"],1,"It ends in the labium majus."],
+["The transverse cervical (cardinal) ligament:",["Carries the ovarian vessels","Connects ovary to uterus","Supports the cervix and carries the uterine vessels at its base","Is a gubernaculum remnant"],2,"It is a major support against uterine prolapse."],
+["The uterosacral ligaments pass from the cervix to the:",["Pubic symphysis","Ischial spine","Coccyx only","Sacrum"],3,"They are palpable on rectal examination."],
+["Pain from uterine contractions travels with sympathetic afferents to approximately:",["T10–L1","S2–S4","L4–L5","C3–C5"],0,"Cervical pain travels with pelvic splanchnic nerves (S2–S4)."],
+["The left ovarian vein drains into the:",["Inferior vena cava","Left renal vein","Left common iliac vein","Inferior mesenteric vein"],1,"The right ovarian vein drains directly into the IVC."],
+["Ovarian pathology may cause pain along the medial thigh by irritating the:",["Femoral nerve","Sciatic nerve","Obturator nerve","Pudendal nerve"],2,"The ovary lies near the obturator nerve in the ovarian fossa."],
+["Lymph from the ovary drains to the:",["Superficial inguinal nodes","Axillary nodes","Sacral nodes only","Lumbar (para-aortic) nodes"],3,"It follows the ovarian vessels."],
+["The vagina lies:",["Posterior to the bladder and urethra, anterior to the rectum","Anterior to the bladder","Posterior to the rectum","Lateral to the ischial spine"],0,"The anterior wall is closely related to the urethra."],
+["Lymph from the inferior (distal) vagina drains to the:",["Axillary nodes","Superficial inguinal nodes","Lumbar nodes only","Inferior mesenteric nodes"],1,"The upper vagina drains to iliac nodes."],
+["The narrowest, thick-walled extramural part of the uterine tube is the:",["Infundibulum","Ampulla","Isthmus","Fimbriae"],2,"The ampulla is the widest and longest part."],
+["In hysterosalpingography, contrast spills into the peritoneal cavity through the:",["Ureteric orifice","External os only","Rectouterine pouch wall","Abdominal ostium (fimbriated end) of the uterine tube"],3,"The uterine tube opens into the peritoneal cavity."],
+["The peritoneal pouch between the bladder and uterus is the:",["Vesicouterine pouch","Rectouterine pouch","Retropubic space","Paravesical fossa"],0,"The rectouterine pouch lies behind the uterus."],
+["Unlike most pelvic organs, the ovary's surface:",["Is covered by serosa like the uterus","Is not covered by peritoneum","Lies retroperitoneal","Has a complete mesentery"],1,"It is covered by germinal epithelium and attached by the mesovarium."],
+["How many lactiferous ducts open at the nipple?",["2–4","5–8","15–20","40–50"],2,"Each drains one lobe and has a lactiferous sinus."],
+["The medial part of the breast is supplied mainly by:",["Phrenic artery","Superior epigastric artery only","Subscapular artery","Perforating branches of the internal thoracic artery"],3,"The lateral thoracic artery supplies the lateral part."],
+["Breast mobility over the pectoral fascia is allowed by the:",["Retromammary space","Suspensory ligaments","Axillary fascia","Pectoral fascia fusion"],0,"This is loose connective tissue behind the breast."],
+["The axillary tail of the breast:",["Is the lateral lactiferous duct","Extends into the axilla and may be mistaken for a lymph node","Contains the nipple","Is absent in women"],1,"It extends along the lateral edge of pectoralis major."],
+["The most common quadrant for breast carcinoma is the:",["Inferomedial","Inferolateral","Superolateral (upper outer)","Retroareolar only"],2,"It holds the most glandular tissue."],
+["The cutaneous innervation of the breast comes from:",["Lower trunk of brachial plexus","Phrenic nerve","Long thoracic nerve","Anterior and lateral cutaneous branches of intercostal nerves T4–T6"],3,"The nipple lies in the T4 dermatome."]],
+"Week 14 · Perineum":[
+["The pudendal nerve runs in the:",["Pudendal canal, lateral wall of ischioanal fossa","Superficial perineal pouch","Adductor canal","Inguinal canal"],0,"Roots S2–S4. A pudendal block is placed near the ischial spine."],
+["Rupture of the spongy urethra below the perineal membrane sends urine into the:",["Thigh","Ischioanal fossa","Retropubic space","Scrotum, penis and lower abdominal wall"],3,"It spreads deep to the membranous layer of superficial fascia."],
+["Which lies in the DEEP perineal pouch of a male?",["Bulb of the penis","Bulbourethral glands","Ischiocavernosus","Crus of the penis"],1,"It also holds the membranous urethra and external urethral sphincter."],
+["Lymph from the anal canal below the pectinate line drains to the:",["Internal iliac nodes","Inferior mesenteric nodes","Superficial inguinal nodes","Sacral nodes only"],2,"Above the line it goes to internal iliac nodes."],
+["Internal hemorrhoids are usually painless because they:",["Lie above the pectinate line with visceral innervation","Are supplied by the inferior rectal nerve","Lie below the pectinate line","Are covered by skin"],0,"External hemorrhoids are painful because of somatic innervation."],
+["Ischioanal abscesses can spread to the opposite side through the:",["Deep postanal space","Superficial perineal pouch","Deep perineal pouch","Obturator canal"],0,"The two fossae communicate behind the anal canal."],
+["The perineum is bounded anteriorly by the:",["Ischial tuberosity","Coccyx","Pubic symphysis","Sacral promontory"],2,"Posteriorly it is bounded by the coccyx and laterally by the ischial tuberosities."],
+["A line joining the ischial tuberosities divides the perineum into:",["Superficial and deep halves","Medial and lateral parts","Left and right halves","Urogenital and anal triangles"],3,"The urogenital triangle is anterior and the anal triangle posterior."],
+["The perineal membrane separates the:",["Superficial and deep perineal pouches","Anal and urogenital triangles","Pelvic and perineal cavities","Ischioanal and pararectal spaces"],0,"It attaches to the ischiopubic rami."],
+["Which muscle covers the bulb of the penis?",["Ischiocavernosus","Bulbospongiosus","Levator ani","Coccygeus"],1,"It helps expel urine and semen."],
+["The ischiocavernosus muscle covers the:",["Bulb of the penis","Glans penis","Crus of the penis or clitoris","Spongy urethra"],2,"It helps maintain erection."],
+["The perineal body lies:",["Posterior to the anal canal","Anterior to the pubic symphysis","Lateral to the ischial spine","In the midline, between the anal canal and the urogenital hiatus"],3,"It is a fibromuscular node that can be torn in childbirth."],
+["A mediolateral episiotomy helps protect the:",["External anal sphincter and perineal body","Pudendal nerve at the ischial spine","Obturator internus","Sacrotuberous ligament"],0,"It directs any extension away from the anal sphincter."],
+["The greater vestibular glands open into the:",["Labia majora","Vestibule of the vagina","Anal canal","Posterior fornix"],1,"They lie in the superficial perineal pouch."],
+["The dorsal nerve of the clitoris is a branch of the:",["Genitofemoral nerve","Ilioinguinal nerve","Pudendal nerve","Obturator nerve"],2,"The male equivalent is the dorsal nerve of the penis."],
+["The urethra in the penis passes through the:",["Corpora cavernosa","Dartos fascia","Tunica albuginea only","Corpus spongiosum"],3,"The glans is its expanded distal end."],
+["The deep fascia of the penis (Buck fascia) encloses the:",["Corpora cavernosa and corpus spongiosum together","Only the glans","Only the skin","Only the corpus spongiosum"],0,"It can contain extravasated urine in penile urethral injury."],
+["Erection results mainly from dilation of the:",["Dorsal arteries","Deep arteries of the penis (helicine branches)","Artery of the bulb","Cremasteric artery"],1,"They arise from the internal pudendal artery."],
+["Sensation from the glans penis travels in the:",["Ilioinguinal nerve","Genital branch of the genitofemoral nerve","Dorsal nerve of the penis (pudendal)","Inferior rectal nerve"],2,"Roots S2–S4."],
+["The deep dorsal vein of the penis drains into the:",["Great saphenous vein","External iliac vein","Superficial dorsal vein","Prostatic venous plexus"],3,"The superficial dorsal vein drains to the superficial external pudendal veins."],
+["The dartos muscle is:",["Smooth muscle that wrinkles the scrotal skin","Skeletal muscle from internal oblique","Absent in the scrotum","Part of cremaster"],0,"It helps regulate testicular temperature."],
+["Lymph from the scrotal skin drains to the:",["Lumbar nodes","Superficial inguinal nodes","Internal iliac nodes","Axillary nodes"],1,"Testicular lymph goes to lumbar nodes."],
+["The external anal sphincter is innervated by the:",["Superior gluteal nerve","Obturator nerve","Inferior rectal nerve","Hypogastric nerve"],2,"It is skeletal muscle under voluntary control (pudendal branch)."],
+["The internal anal sphincter is:",["Skeletal muscle under voluntary control","Part of the levator ani","Supplied by the pudendal nerve","Involuntary smooth muscle continuous with the rectal circular layer"],3,"It surrounds the upper two-thirds of the anal canal."],
+["Which muscle forms a sling that maintains the anorectal angle?",["Puborectalis","Iliococcygeus","Coccygeus","Obturator internus"],0,"It is part of levator ani and aids continence."],
+["The anal valves lie:",["At the anorectal junction","At the pectinate line, joining the lower ends of the anal columns","At the anal verge","In the ischioanal fossa"],1,"Anal sinuses lie above the valves."],
+["The anal canal below the pectinate line is supplied mainly by the:",["Superior rectal arteries","Middle rectal arteries","Inferior rectal arteries","Median sacral artery"],2,"They arise from the internal pudendal artery."],
+["The superior rectal vein drains into the:",["Internal iliac vein","External iliac vein","Great saphenous vein","Inferior mesenteric vein"],3,"This is a portal tributary; inferior rectal veins are systemic."],
+["The ischioanal fossa is filled with:",["Fat, with inferior rectal vessels and nerves","Skeletal muscle only","Lymph nodes only","Peritoneal fluid"],0,"The fat lets the anal canal distend during defecation."],
+["The levator ani is supplied mainly by the:",["Superior gluteal nerve","Nerve to levator ani (S3–S4) and the perineal branch of the pudendal nerve","Obturator nerve","Femoral nerve"],1,"It forms most of the pelvic diaphragm."]],
+"Week 15 · Urogenital development":[
+["Fusion of the paramesonephric ducts forms the:",["Epididymis","Seminal gland","Ovary","Uterus and upper vagina"],3,"Incomplete fusion can give a bicornuate uterus."],
+["A urethral opening on the ventral penis results from:",["Undescended testis","Persistent processus vaginalis","Incomplete fusion of the urethral folds","Failure of paramesonephric regression"],2,"This is hypospadias."],
+["In females, which gubernaculum derivative passes through the inguinal canal?",["Round ligament of the uterus","Suspensory ligament of the ovary","Broad ligament","Cardinal ligament"],0,"The ligament of the ovary is the other derivative."],
+["Testicular descent is guided by the:",["Gubernaculum","Urachus","Mesonephric duct","Cloacal membrane"],0,"The processus vaginalis forms the tunica vaginalis."],
+["In males the mesonephric duct forms the:",["Uterine tube","Ductus deferens and epididymis","Greater vestibular gland","Hymen"],1,"It also forms the seminal gland and ejaculatory duct."],
+["The urogenital sinus mainly forms the:",["Rectum","Bladder and urethra","Uterine tubes","Ureters"],1,"Ureters come from the ureteric bud."],
+["Primordial germ cells originate in the:",["Genital ridge mesoderm","Neural crest","Wall of the yolk sac","Allantois"],2,"They migrate to the genital ridges."],
+["Testis development is initiated by the:",["Anti-Müllerian hormone","Testosterone","Dihydrotestosterone","SRY gene on the Y chromosome"],3,"SRY drives testis formation."],
+["Regression of the paramesonephric ducts in males is induced by:",["Anti-Müllerian hormone from Sertoli cells","Testosterone","DHT","hCG"],0,"Without AMH the ducts persist."],
+["Mesonephric duct derivatives in males are maintained by:",["DHT","Testosterone from Leydig cells","AMH","Estrogen"],1,"They form the epididymis, ductus deferens and seminal gland."],
+["Masculinization of the external genitalia requires:",["AMH","Estrogen","Dihydrotestosterone","FSH"],2,"DHT also drives prostate development."],
+["Gartner duct cysts are remnants of the:",["Paramesonephric duct","Urachus","Ureteric bud","Mesonephric duct"],3,"The mesonephric ducts mostly regress in females."],
+["An indirect inguinal hernia is associated with a:",["Patent processus vaginalis","Persistent urachus","Cryptorchidism","Hypospadias"],0,"The sac follows the path of testicular descent."],
+["The most common location of an undescended testis is the:",["Abdomen","Inguinal canal","Perineum","Femoral triangle"],1,"Cryptorchidism raises the risk of infertility and malignancy."],
+["The testis normally reaches the scrotum by about:",["12 weeks","20 weeks","32 weeks","40 weeks"],2,"It reaches the deep inguinal ring earlier, at about 26 weeks."],
+["The tunica vaginalis is derived from the:",["Urachus","Gubernaculum","Mesonephric duct","Processus vaginalis"],3,"It is a peritoneal sac."],
+["Nephrons (glomerulus to distal tubule) derive from the:",["Metanephric mesenchyme","Ureteric bud","Mesonephric duct","Urogenital sinus"],0,"The ureteric bud induces them."],
+["Collecting ducts, calyces and the renal pelvis derive from the:",["Metanephric mesenchyme","Ureteric bud","Cloaca","Paramesonephric duct"],1,"The ureteric bud branches from the mesonephric duct."],
+["The permanent kidney is the:",["Pronephros","Mesonephros","Metanephros","Paramesonephros"],2,"The pronephros is rudimentary and the mesonephros is transient."],
+["Bilateral renal agenesis leads to:",["Polyhydramnios and renal cysts","Hydrocele","Horseshoe kidney","Oligohydramnios and pulmonary hypoplasia"],3,"This is Potter sequence."],
+["Bladder exstrophy results from:",["Failure of closure of the lower abdominal wall","Persistent urachus","Failure of the ureteric bud","Incomplete paramesonephric fusion"],0,"The bladder opens onto the abdominal surface."],
+["In epispadias the urethra opens on the:",["Ventral surface of the penis","Dorsal surface of the penis","Scrotum","Perineum"],1,"Hypospadias is ventral."],
+["The labioscrotal swellings give rise to the:",["Glans penis and clitoris","Labia minora only","Scrotum in males and labia majora in females","Prostate"],2,"They are homologous structures."],
+["The labia minora derive from the:",["Genital tubercle","Labioscrotal swellings","Urogenital sinus","Urogenital folds"],3,"In males the folds form the ventral penile shaft."],
+["The inferior part of the vagina derives from the:",["Urogenital sinus (sinovaginal bulbs)","Paramesonephric ducts","Mesonephric ducts","Cloaca"],0,"The upper vagina is paramesonephric."],
+["A bicornuate uterus results from:",["Failure of ureteric bud division","Incomplete fusion of the paramesonephric ducts","Persistent mesonephric duct","Failure of testis descent"],1,"Fusion occurs in the midline."],
+["An imperforate hymen typically presents at puberty with:",["Urinary retention","Diarrhea","Primary amenorrhea with cyclic pain and hematocolpos","Hirsutism"],2,"Menstrual blood collects behind the hymen."],
+["In complete androgen insensitivity syndrome (46,XY) the uterus is absent because:",["The testes are absent","Sertoli cells are absent","The uterus never forms in 46,XX","The testes produce AMH"],3,"External genitalia are female because tissues cannot respond to androgens."],
+["Failure to convert testosterone to DHT causes:",["Ambiguous or underdeveloped external genitalia with male internal ducts","Complete female phenotype with no uterus","Fused kidneys","Absent testes"],0,"This is 5-alpha-reductase deficiency."],
+["The glandular epithelium of the prostate arises from the:",["Mesonephric duct","Endoderm of the prostatic urethra (urogenital sinus)","Paramesonephric duct","Surface ectoderm"],1,"Outgrowths push into surrounding mesenchyme."]],
+"Week 16 · Vessels, nerves, lymph":[
+["The marginal artery connects branches of which arteries?",["Celiac and SMA","SMA and IMA","IMA and internal iliac","SMA and renal"],1,"Middle colic and left colic branches."],
+["Caput medusae reflects enlargement of anastomoses between:",["Left gastric and esophageal veins","Superior and inferior rectal veins","Colic and retroperitoneal veins","Paraumbilical and superficial epigastric veins"],3,"Portal and systemic veins meet around the umbilicus."],
+["The hepatic portal vein forms from:",["IMV and SMV","Splenic and left gastric veins","Splenic vein and SMV behind the pancreatic neck","Right and left hepatic veins"],2,"The union lies at about L1–L2."],
+["Parasympathetic supply to the descending and sigmoid colon comes from:",["Vagus nerves","Lumbar splanchnic nerves","Pelvic splanchnic nerves S2–S4","Pudendal nerves"],2,"The vagus reaches only to about the left colic flexure."],
+["A testicular tumor spreads first to the:",["Superficial inguinal nodes","Lumbar (para-aortic) nodes","External iliac nodes","Internal iliac nodes"],1,"The testis drains along the testicular vessels."],
+["The celiac trunk supplies derivatives of the:",["Foregut","Midgut","Hindgut","Cloaca"],0,"Foregut pain is felt in the epigastric region."],
+["The three branches of the celiac trunk are:",["Splenic, SMA, hepatic","Right gastric, left gastric, cystic","Left gastric, splenic and common hepatic","Gastroduodenal, splenic, ileocolic"],2,"It supplies the foregut."],
+["The celiac trunk arises at about which vertebral level?",["L1","L3","T10","T12"],3,"It leaves the aorta just below the diaphragmatic hiatus."],
+["The inferior mesenteric artery arises at about:",["L3","L1","T12","L5"],0,"The SMA arises at L1."],
+["A posterior duodenal ulcer that erodes which artery causes severe hemorrhage?",["Right gastric artery","Gastroduodenal artery","Cystic artery","Splenic artery"],1,"The gastroduodenal artery lies behind the superior part of the duodenum."],
+["Which artery arises from the splenic artery?",["Right gastric artery","Gastroduodenal artery","Left gastro-omental artery","Cystic artery"],2,"Short gastric and pancreatic branches also arise from it."],
+["The cystic artery usually arises from the:",["Left hepatic artery","Gastroduodenal artery","Splenic artery","Right hepatic artery"],3,"It runs in the cystohepatic triangle."],
+["Which is NOT a branch of the superior mesenteric artery?",["Left colic artery","Ileocolic artery","Right colic artery","Middle colic artery"],0,"The left colic artery comes from the IMA."],
+["The appendicular artery arises from the:",["Right colic artery","Ileocolic artery","Middle colic artery","Superior rectal artery"],1,"It runs in the mesoappendix."],
+["The superior rectal artery is the continuation of the:",["Middle rectal artery","Left colic artery","Inferior mesenteric artery","Internal pudendal artery"],2,"It supplies the rectum and the anal canal above the pectinate line."],
+["The middle rectal arteries arise from the:",["Inferior mesenteric artery","Internal pudendal artery","Femoral artery","Internal iliac artery"],3,"Internal iliac supply anastomoses with the superior rectal artery."],
+["Which is a branch of the posterior division of the internal iliac artery?",["Superior gluteal artery","Uterine artery","Inferior vesical artery","Middle rectal artery"],0,"Others: iliolumbar and lateral sacral arteries."],
+["The internal pudendal artery leaves the pelvis through the:",["Obturator canal","Greater sciatic foramen","Lesser sciatic foramen","Femoral canal"],1,"It passes below piriformis and re-enters via the lesser sciatic foramen."],
+["The inferior mesenteric vein usually drains into the:",["Hepatic vein","Right renal vein","Splenic vein","Left gastric vein"],2,"It may instead join the SMV."],
+["Esophageal varices arise from enlargement of anastomoses between:",["Superior and inferior rectal veins","Paraumbilical and epigastric veins","Colic and retroperitoneal veins","Left gastric and esophageal veins"],3,"Portal hypertension diverts blood to the azygos system."],
+["The portosystemic anastomosis at the anal canal is between the:",["Superior rectal (portal) and middle and inferior rectal (systemic) veins","Portal and hepatic veins","Splenic and renal veins","Paraumbilical and epigastric veins"],0,"It enlarges to form hemorrhoids in portal hypertension."],
+["The cisterna chyli lies:",["Posterior to the sacrum","Anterior to the L1–L2 vertebrae","Within the pelvis","Anterior to T6"],1,"It receives intestinal and lumbar lymph trunks and continues as the thoracic duct."],
+["Lymph from the foregut derivatives drains first to the:",["Inferior mesenteric nodes","Superior mesenteric nodes","Celiac nodes","Internal iliac nodes"],2,"These are preaortic nodes."],
+["Lymph from the descending and sigmoid colon drains to the:",["Celiac nodes","Superior mesenteric nodes","Internal iliac nodes","Inferior mesenteric nodes"],3,"Lymph then passes to lumbar nodes."],
+["The greater splanchnic nerve arises from:",["T5–T9","T10–T11","T12","L1–L2"],0,"It synapses in the celiac ganglion."],
+["The lesser splanchnic nerves mainly synapse in the:",["Celiac ganglion","Aorticorenal ganglion","Inferior mesenteric ganglion","Ciliary ganglion"],1,"They arise from T10–T11."],
+["Sympathetic supply to hindgut derivatives comes mainly from the:",["Greater splanchnic nerves","Pelvic splanchnic nerves","Lumbar splanchnic nerves","Vagus nerves"],2,"They synapse in the inferior mesenteric ganglion."],
+["Parasympathetic supply to the ascending colon and proximal transverse colon is from the:",["Pelvic splanchnic nerves","Lumbar splanchnic nerves","Pudendal nerve","Vagus nerve"],3,"The vagus reaches about the left colic flexure."],
+["Gallbladder inflammation may refer pain to the right shoulder through the:",["Phrenic nerve","Vagus nerve","Greater splanchnic nerve","Long thoracic nerve"],0,"Diaphragmatic irritation is referred along C3–C5."],
+["The inferior hypogastric plexus receives:",["Only sympathetic fibers","Hypogastric nerves (sympathetic) and pelvic splanchnic nerves (parasympathetic)","Only the vagus","Only the pudendal nerve"],1,"It supplies the pelvic viscera."]]
+};
+const L="ABCD",tabs=document.getElementById("tabs"),qs=document.getElementById("qs"),sc=document.getElementById("sc");
+let cur=Object.keys(W)[0],right=0,done=0;
+function show(){
+ qs.innerHTML="";right=0;done=0;
+ const set=W[cur];upd();
+ set.forEach((q,i)=>{
+  const d=document.createElement("div");d.className="q";
+  d.innerHTML="<h3>"+(i+1)+". "+q[0]+"</h3>";
+  const bs=q[1].map((t,j)=>{const b=document.createElement("button");b.className="o";b.textContent=L[j]+". "+t;d.appendChild(b);return b});
+  const e=document.createElement("p");e.className="e";e.hidden=true;e.textContent=q[3];d.appendChild(e);
+  bs.forEach((b,j)=>b.onclick=()=>{
+   bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add("ok");
+   if(j===q[2])right++;else b.classList.add("no");
+   done++;e.hidden=false;upd()});
+  qs.appendChild(d)});
+}
+function upd(){sc.textContent=cur+": "+right+" / "+done+" correct of "+W[cur].length}
+Object.keys(W).forEach(k=>{
+ const b=document.createElement("button");b.textContent=k;
+ b.onclick=()=>{cur=k;[...tabs.children].forEach(x=>x.setAttribute("aria-pressed",x===b));show()};
+ b.setAttribute("aria-pressed",k===cur);tabs.appendChild(b)});
+document.getElementById("rs").onclick=show;
+show();
+</script><script>(function(){var m=location.hash.match(/wk=(\d+)/);if(!m)return;var k=Object.keys(W)[+m[1]-1];if(!k)return;cur=k;[].slice.call(tabs.children).forEach(function(x){x.setAttribute("aria-pressed",x.textContent===k)});show();})();</script>
+</body></html>
