@@ -336,5 +336,5 @@ Object.keys(W).forEach(k=>{
  b.setAttribute("aria-pressed",k===cur);tabs.appendChild(b)});
 document.getElementById("rs").onclick=show;
 show();
-</script><script>(function(){var m=location.hash.match(/wk=(\d+)/);if(!m)return;var k=Object.keys(W)[+m[1]-1];if(!k)return;cur=k;[].slice.call(tabs.children).forEach(function(x){x.setAttribute("aria-pressed",x.textContent===k)});show();})();</script>
+</script><script>(function(){var m=location.hash.match(/wk=(\d+)/);if(!m)return;var k=Object.keys(W)[+m[1]-1];if(!k)return;cur=k;tabs.style.display="none";var h=document.querySelector("h1");if(h)h.textContent="Anatomy \u2013 "+k;document.title="Property of Jonathan D\u2019Costa \u2013 Anatomy \u2013 "+k;show();})();</script>
 </body></html>
