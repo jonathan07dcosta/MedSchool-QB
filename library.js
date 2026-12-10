@@ -2,7 +2,22 @@
 // type: "quiz" or "notes". file: path to the HTML file in the repo.
 // A subject with chapters uses chapters:[{name, items:[...]}]. Without chapters, use items:[...] directly.
 window.LIBRARY = [
-  { name: "Anatomy", items: [] },
+  { name: "Anatomy", chapters: [
+    { name: "Full quiz", items: [
+      { title: "Question bank, weeks 7–16", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html" }
+    ]},
+    { name: "By week", items: [
+      { title: "Week 7 · GI development", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=1" },
+      { title: "Week 9 · Kidneys, ureters", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=2" },
+      { title: "Week 10 · Bladder, urethra", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=3" },
+      { title: "Week 11 · Endocrine, pharyngeal", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=4" },
+      { title: "Week 12 · Male genital", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=5" },
+      { title: "Week 13 · Female genital, breast", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=6" },
+      { title: "Week 14 · Perineum", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=7" },
+      { title: "Week 15 · Urogenital development", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=8" },
+      { title: "Week 16 · Vessels, nerves, lymph", type: "quiz", file: "quizzes/anatomy-weeks-7-16.html#wk=9" }
+    ]}
+  ]},
   { name: "Biochemistry", items: [
     { title: "Chapter quizzes", type: "quiz", file: "quizzes/biochemistry-chapter-quizzes.html" }
   ]},
@@ -11,8 +26,19 @@ window.LIBRARY = [
     { title: "Quiz, weeks 1–7", type: "quiz", file: "quizzes/physiology-quiz-weeks-1-7.html" }
   ]},
   { name: "Histology", items: [] },
-  { name: "Immunology", items: [
-    { title: "Abbas Ch. 1–7 quiz", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html" }
+  { name: "Immunology", chapters: [
+    { name: "Full quiz", items: [
+      { title: "Abbas Ch. 1–7 quiz", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html" }
+    ]},
+    { name: "By chapter (Abbas, Basic Immunology)", items: [
+      { title: "Chapter 1", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html#ch=1" },
+      { title: "Chapter 2", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html#ch=2" },
+      { title: "Chapter 3", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html#ch=3" },
+      { title: "Chapter 4", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html#ch=4" },
+      { title: "Chapter 5", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html#ch=5" },
+      { title: "Chapter 6", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html#ch=6" },
+      { title: "Chapter 7", type: "quiz", file: "quizzes/immunology-abbas-ch-1-7.html#ch=7" }
+    ]}
   ]},
   { name: "Microbiology", chapters: [
     { name: "Full quizzes", items: [
