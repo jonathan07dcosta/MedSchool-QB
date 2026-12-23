@@ -75,7 +75,21 @@ window.LIBRARY = [
       { title: "27. Chlamydia", type: "quiz", file: "quizzes/microbiology-by-chapter.html#ch=27" }
     ]}
   ]},
-  { name: "Imaging", items: [] },
+  { name: "Imaging", chapters: [
+    { name: "Full quiz", items: [
+      { title: "Updated imaging quiz (pick your topics)", type: "quiz", file: "quizzes/imaging-quiz.html" }
+    ]},
+    { name: "By topic", items: [
+      { title: "Teeth & salivary glands (18 questions)", type: "quiz", file: "quizzes/imaging-quiz.html#deck=teeth" },
+      { title: "Stomach, duodenum, bowel (GI) (175 questions)", type: "quiz", file: "quizzes/imaging-quiz.html#deck=gi" },
+      { title: "Spleen (83 questions)", type: "quiz", file: "quizzes/imaging-quiz.html#deck=spleen" },
+      { title: "Male reproductive system (ch. 22) (82 questions)", type: "quiz", file: "quizzes/imaging-quiz.html#deck=repro" },
+      { title: "Female reproductive system (ch. 23) (122 questions)", type: "quiz", file: "quizzes/imaging-quiz.html#deck=female" },
+      { title: "Urinary tract & suprarenal vessels (ch. 21) (121 questions)", type: "quiz", file: "quizzes/imaging-quiz.html#deck=urinary" },
+      { title: "Lymphatics of abdomen & pelvis (ch. 24) (30 questions)", type: "quiz", file: "quizzes/imaging-quiz.html#deck=lymph" },
+      { title: "Biliary system, portal vessels, liver & pancreas (ch. 20) (219 questions)", type: "quiz", file: "quizzes/imaging-quiz.html#deck=biliary" }
+    ]}
+  ]},
   { name: "Professional development", items: [
     { title: "Professional Development III quiz", type: "quiz", file: "quizzes/professional-development-iii-quiz.html" }
   ]},
